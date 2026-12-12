@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JanSathi Scheme Dataset",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "scheme_id",
+      "name",
+      "level",
+      "category",
+      "benefit_summary",
+      "grievance_tags",
+      "eligibility",
+      "exclusions",
+      "stackable_with",
+      "required_documents",
+      "common_rejection_traps",
+      "official_url",
+      "last_verified"
+    ],
+    "properties": {
+      "scheme_id": {
+        "type": "string",
+        "pattern": "^(odisha|central)_[a-z0-9_]+$"
+      },
+      "name": {
+        "type": "object",
+        "required": ["en"],
+        "properties": {
+          "en": { "type": "string" },
+          "or": { "type": "string" },
+          "hi": { "type": "string" }
+        }
+      },
+      "level": {
+        "type": "string",
+        "enum": ["state", "central"]
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "women_empowerment",
+          "agriculture",
+          "health",
+          "housing",
+          "education",
+          "social_security",
+          "labour",
+          "business_artisan",
+          "maternity",
+          "energy",
+          "insurance_pension"
+        ]
+      },
+      "benefit_summary": { "type": "string" },
+      "grievance_tags": {
+        "type": "array",
+        "minItems": 3,
+        "items": { "type": "string" },
+        "description": "Plain-language citizen problems embedded for local semantic search"
+      },
+      "eligibility": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state_required",
+          "min_age",
+          "max_age",
+          "gender",
+          "rural_urban",
+          "max_annual_income_inr",
+          "allowed_occupations",
+          "required_all_flags",
+          "required_any_flags"
+        ],
+        "properties": {
+          "state_required": { "type": ["string", "null"] },
+          "min_age": { "type": ["integer", "null"], "minimum": 0 },
+          "max_age": { "type": ["integer", "null"], "maximum": 120 },
+          "gender": {
+            "type": "string",
+            "enum": ["any", "female", "male", "transgender"]
+          },
+          "rural_urban": {
+            "type": "string",
+            "enum": ["both", "rural", "urban"]
+          },
+          "max_annual_income_inr": { "type": ["integer", "null"], "minimum": 0 },
+          "allowed_occupations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "any",
+                "small_marginal_farmer",
+                "landless_agri_labourer",
+                "construction_worker",
+                "traditional_artisan",
+                "street_vendor",
+                "student",
+                "micro_entrepreneur",
+                "unorganized_worker",
+                "homemaker"
+              ]
+            }
+          },
+          "required_all_flags": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/profile_flag" }
+          },
+          "required_any_flags": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/profile_flag" },
+            "description": "User satisfies this block if AT LEAST ONE flag is true (ignored when empty)"
+          },
+          "age_cutoff_rules": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "financial_year": { "type": "string" },
+              "qualifying_date": { "type": "string", "format": "date" },
+              "earliest_dob": { "type": "string", "format": "date" },
+              "latest_dob": { "type": "string", "format": "date" },
+              "authoritative_doc": { "$ref": "#/$defs/doc_code" },
+              "scheme_end_fy": { "type": "string" },
+              "benefit_duration_note": { "type": "string" }
+              
+            }
+          }
+        }
+      },
+      "exclusions": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "exclude_income_tax_payer",
+          "exclude_govt_employee",
+          "max_existing_monthly_govt_aid_inr",
+          "conflict_scheme_ids"
+        ],
+        "properties": {
+          "applies_to_family": { "type": "boolean", "default": false },
+          "exclude_income_tax_payer": { "type": "boolean" },
+          "exclude_govt_employee": { "type": "boolean" },
+          "exclude_political_or_board_rep": { "type": "boolean", "default": false },
+          "exclude_non_commercial_four_wheeler": { "type": "boolean", "default": false },
+          "max_irrigated_land_acres": { "type": ["number", "null"] },
+          "max_non_irrigated_land_acres": { "type": ["number", "null"] },
+          "max_existing_monthly_govt_aid_inr": { "type": ["integer", "null"] },
+          "conflict_scheme_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "eligibility_exceptions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Explicit carve-outs so the AI never falsely disqualifies eligible workers/vehicles"
+          },
+          "exclusion_checklist": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Plain-language disqualifiers displayed on the UI card and passed to the LLM"
+          }
+        }
+      },
+      "stackable_with": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "required_documents": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["doc_code", "mandatory"],
+          "properties": {
+            "doc_code": { "$ref": "#/$defs/doc_code" },
+            "mandatory": { "type": "boolean" },
+            "alternative_doc_codes": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/doc_code" },
+              "default": []
+            }
+          }
+        }
+      },
+      "common_rejection_traps": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "official_url": { "type": "string", "format": "uri" },
+      "last_verified": { "type": "string", "format": "date" }
+    }
+  },
+  "$defs": {
+    "profile_flag": {
+      "type": "string",
+      "enum": [
+        "has_ration_card_nfsa_sfss",
+        "has_bpl_card",
+        "owns_agricultural_land",
+        "owns_pucca_house",
+        "has_aadhaar_dbt_bank",
+        "is_widow",
+        "has_udid_disability",
+        "is_pregnant_or_lactating",
+        "is_cm_kisan_child",
+        "has_eshram_card",
+        "has_bocw_card",
+        "has_ulb_vending_cert",
+        "has_electricity_connection",
+        "has_qhei_admission",
+        "is_sc_st"
+      ]
+    },
+    "doc_code": {
+      "type": "string",
+      "enum": [
+        "aadhaar_card",
+        "ration_card",
+        "income_cert",
+        "residence_cert",
+        "dbt_bank_passbook",
+        "land_ror",
+        "udid_card",
+        "mcp_card",
+        "bocw_card",
+        "vending_cert",
+        "electricity_bill",
+        "college_bonafide_or_admission",
+        "marksheet",
+        "job_card",
+        "cm_kisan_id",
+        "pan_card",
+        "age_or_death_cert",
+        "smart_health_card",
+        "medical_records"
+      ]
+    }
+  }
+}

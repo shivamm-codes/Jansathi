@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net data: blob:; style-src 'unsafe-inline'; img-src blob: data:">
+<title>Kagaz Check: scheme document verifier</title>
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#17204a;--mute:#5a628a;--line:#cfd5ea;--brand:#26327a;--accent:#e8a317;--ok:#13795b;--warn:#955f00;--bad:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1330;--card:#1a2046;--ink:#eef0ff;--mute:#a9b0d6;--line:#343c70;--brand:#303d91;--ok:#5fd3ab;--warn:#ffc65c;--bad:#ff9a92;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,"Noto Sans Oriya",sans-serif}
+.top{background:var(--brand);color:#fff;padding:28px 20px 56px;border-top:6px solid var(--accent)}
+.wrap{max-width:880px;margin:auto}
+h1{margin:0;font:700 2.1rem/1.15 Georgia,serif}h2{margin:0;font-size:1.05rem}
+main{padding:0 16px 32px;margin-top:-32px}
+.panel,.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 24px #17204a14}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+label{flex:1 1 240px;font-weight:600}
+select,input[type=text]{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+progress{width:100%;height:10px;margin-top:14px;accent-color:var(--ok)}
+#docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin:16px 0;align-items:start}
+.doc{border-top:6px solid var(--line)}.doc.ok{border-top-color:var(--ok)}.doc.warn{border-top-color:var(--warn)}.doc.bad{border-top-color:var(--bad)}
+.drop{display:block;margin-top:10px;padding:18px;text-align:center;border:2px dashed var(--line);border-radius:10px;cursor:pointer}
+.drop.over,.drop:hover,.drop:focus-within{border-color:var(--accent)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.scan{height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent) 0/40% 100% no-repeat var(--line);animation:scan 1.2s linear infinite}
+@keyframes scan{from{background-position:-70% 0}to{background-position:170% 0}}
+@media(prefers-reduced-motion:reduce){.scan{animation:none}}
+.result ul{list-style:none;padding:0}li{margin-top:6px}li.ok{color:var(--ok)}li.warn{color:var(--warn)}li.bad{color:var(--bad)}
+li small{display:block;color:var(--mute)}
+details{margin-top:8px;color:var(--mute)}pre{white-space:pre-wrap;max-height:160px;overflow:auto;font-size:.8rem}
+button{font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:8px;background:var(--accent);color:#17204a;cursor:pointer}
+.stamp{display:inline-block;padding:8px 18px;border:4px double currentColor;border-radius:8px;font:700 1.4rem Georgia,serif;transform:rotate(-3deg);color:var(--ok)}
+.verdict{font-weight:700;margin:12px 0 0}.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>Kagaz Check</h1>
+<p>Check your papers before you apply. Photos are read on this device and deleted when the check ends.</p>
+</div></header>
+<main class="wrap">
+<div id="app">
+<div class="panel">
+<div class="row">
+<label>Scheme<select id="scheme"></select></label>
+<label>Your name, as on Aadhaar<input type="text" id="name" autocomplete="off" placeholder="Type in English, before uploading"></label>
+</div>
+<progress id="bar" value="0" max="1" aria-label="Documents verified"></progress>
+<div id="status" aria-live="polite"></div>
+</div>
+<div id="docs"></div>
+<div class="panel" id="todo" hidden></div>
+<p><button id="wipe">End check and delete my data</button></p>
+</div>
+<div class="panel" id="receipt" hidden></div>
+<p><small>This is a pre-check, not official approval. After 5 minutes of no activity your data is deleted.</small></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+// Edit these two tables to match your scheme dataset.
+const DOCS = {
+ aadhaar:["Aadhaar card",/aadhaar|government of india|uidai|\bDOB\b|year of birth|\d{4}\s\d{4}\s\d{4}/i],
+ bank:["Bank passbook",/IFSC|passbook|account|a\/c|\b[A-Z]{4}0[A-Z0-9]{6}\b/i],
+ ration:["Ration card",/ration|NFSA|SFSS|food security|ରାସନ/i],
+ income:["Income certificate",/income|tahasildar|ଆୟ/i],
+ ror:["Land record (ROR)",/khata|khatiyan|plot|record of right|ଖତିୟାନ|ପ୍ଲଟ|ଖାତା/i],
+ jobcard:["Rural job card",/job card|MGNREG|rozgar|ଜବ/i],
+ mcp:["MCP card",/mother|child protection|\bLMP\b|\bANC\b|\bEDD\b/i],
+ admission:["Admission or fee proof",/admission|fee|institute|college/i],
+ vending:["Vending certificate or LoR",/vending|vendor|recommendation|svanidhi/i]
+};
+const SCHEMES = {
+ subhadra:["Subhadra Yojana","aadhaar bank ration|income"],
+ cmkisan:["CM-KISAN","aadhaar bank ration ror|jobcard"],
+ kvn:["Krishi Vidya Nidhi","aadhaar bank admission"],
+ pmkisan:["PM-KISAN","aadhaar bank ror"],
+ pmjay:["PMJAY-GJAY","aadhaar ration"],
+ antyodaya:["Antyodaya Gruha","aadhaar bank jobcard"],
+ pension:["Madhu Babu Pension","aadhaar bank income"],
+ pmmvy:["PMMVY 2.0","aadhaar bank mcp"],
+ vishwakarma:["PM Vishwakarma","aadhaar bank ration"],
+ svanidhi:["PM SVANidhi","aadhaar bank vending"]
+};
+const $=s=>document.querySelector(s);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+let worker, queue=Promise.resolve(), session=0, timer, closing;
+
+function getWorker(){
+ if(!worker) worker=Tesseract.createWorker("eng+ori").catch(e=>{worker=null;throw e});
+ return worker;
+}
+
+async function prepare(file){
+ const img=await createImageBitmap(file);
+ const long=Math.max(img.width,img.height);
+ const draw=max=>{const k=Math.min(1,max/long),c=document.createElement("canvas");
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c};
+ const small=draw(800), ocr=draw(2000); img.close();
+ const {width:w,height:h}=small, d=small.getContext("2d").getImageData(0,0,w,h).data;
+ const g=new Float32Array(w*h);let light=0,glare=0;
+ for(let i=0;i<g.length;i++){g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];light+=g[i];if(g[i]>253)glare++}
+ let s=0,q=0,n=0;
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,v=g[i-1]+g[i+1]+g[i-w]+g[i+w]-4*g[i];s+=v;q+=v*v;n++}
+ const sharp=q/n-(s/n)**2, mean=light/g.length, notes=[];
+ // Starting thresholds: tune them on real phone photos.
+ if(long<500) notes.push(["bad","Image is too small","Upload the original photo, not a thumbnail."]);
+ else if(long<1000) notes.push(["warn","Low resolution","Small numbers may be misread."]);
+ if(sharp<40) notes.push(["bad","Photo is blurry","Hold the phone steady and retake it."]);
+ if(mean<60) notes.push(["bad","Photo is too dark","Retake it in daylight."]);
+ if(glare/g.length>.08&&mean<200) notes.push(["warn","Possible flash glare","Turn off flash and tilt the card slightly."]);
+ return {ocr,notes};
+}
+
+const toDate=s=>{const m=s&&s.match(/^(\d{2})[\/.-](\d{2})[\/.-](\d{4})$/);if(!m)return null;
+ const t=new Date(+m[3],m[2]-1,+m[1]);return t.getDate()==+m[1]&&t.getMonth()==m[2]-1?t:null};
+const age=d=>{const n=new Date();return n.getFullYear()-d.getFullYear()-(n<new Date(n.getFullYear(),d.getMonth(),d.getDate())?1:0)};
+
+function dobCheck(scheme,dob,year){
+ if(dob){
+  if(scheme==="subhadra") return dob>=new Date(1966,3,2)&&dob<=new Date(2005,3,1)
+   ?["ok","Date of birth is inside the Subhadra window"]:["bad","Date of birth is outside 02/04/1966 to 01/04/2005","If the date was misread, type it below. If Aadhaar is wrong, update it at an Aadhaar centre."];
+  if(scheme==="pension"&&age(dob)<60) return ["warn","Age is under 60","You may still qualify in another category, such as widow or disability."];
+  return ["ok","Date of birth read: "+dob.toLocaleDateString("en-GB")];
+ }
+ if(year&&scheme==="subhadra"){
+  if(year>1966&&year<2005) return ["ok","Birth year is inside the Subhadra window"];
+  if(year===1966||year===2005) return ["warn","Full date of birth needed","Get Aadhaar updated with the full date."];
+  return ["bad","Birth year is outside the Subhadra window"];
+ }
+ return ["warn","Full date of birth not found","Type it below to check."];
+}
+
+const distance=(a,b)=>{let p=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+
+function nameCheck(text){
+ const parts=$("#name").value.toUpperCase().match(/[A-Z]+/g);
+ if(!parts) return ["warn","Name not checked","Type your name above, then upload again."];
+ const words=text.toUpperCase().match(/[A-Z]+/g)||[], diff=[];
+ for(const p of parts){
+  if(words.includes(p))continue;
+  const near=words.find(w=>p.length>2&&distance(p,w)<=Math.ceil(p.length*.25));
+  diff.push(near?p+" looks like "+near:p+" not found");
+ }
+ return diff.length?["warn","Name may not match: "+diff.join(", "),"Compare the spelling. A real mismatch should be corrected with the bank or Aadhaar centre."]:["ok","Name matches"];
+}
+
+// Where to go to fix each document. Keep these in line with your state's real process.
+const FIX={
+ aadhaar:"To correct name or date of birth, update Aadhaar at myaadhaar.uidai.gov.in or a nearby Aadhaar centre, then download the new card.",
+ bank:"Visit your bank branch with Aadhaar to correct your name or KYC, ask for a single-holder account linked to Aadhaar for DBT, and get a fresh passbook first page.",
+ ration:"Contact the Block or Tahasil food supply office, or a Common Service Centre, to correct the card or get a copy.",
+ income:"Apply for a new certificate at the Tahasil office or a Jan Seva Kendra / CSC through the e-District service.",
+ ror:"Download the latest Record of Rights from Bhulekh Odisha, or ask the Tahasil office to correct the entry.",
+ jobcard:"Meet the Gram Panchayat or Block office to correct or reissue the job card. Keep the old card until the new one arrives.",
+ mcp:"Ask your ANM, ASHA or Anganwadi worker, or the health centre, to correct or reissue the Mother and Child Protection card.",
+ admission:"Ask the institute office for a signed admission or fee receipt that shows the student name, class and fee.",
+ vending:"Ask your Urban Local Body (municipality) for the vending certificate or Letter of Recommendation."
+};
+const gotDates=t=>(t.match(/\d{2}[\/.-]\d{2}[\/.-]\d{4}/g)||[]).map(toDate).filter(Boolean);
+
+function analyse(type,text,scheme){
+ const out=[];
+ if(!DOCS[type][1].test(text)){
+  const other=Object.keys(DOCS).filter(k=>k!==type&&DOCS[k][1].test(text)).map(k=>DOCS[k][0]);
+  out.push(["bad","This does not look like a "+DOCS[type][0],(other.length?"It looks more like: "+other.join(" or ")+". Upload it in the right box. ":"")+"Make sure the whole page is in the photo."]);
+  return out;
+ }
+ out.push(["ok","Document type looks right"]);
+ out.push(nameCheck(text));
+ const exp=text.match(/valid\s*(?:up\s*to|till|until)\D{0,6}(\d{2}[\/.-]\d{2}[\/.-]\d{4})/i);
+ if(exp&&toDate(exp[1])&&toDate(exp[1])<new Date()) out.push(["bad","This document has expired"]);
+ const future=gotDates(text).some(d=>d>new Date(Date.now()+864e5));
+ if(future&&type!=="mcp") out.push(["warn","A date in the document is in the future","A misread digit is likely. Retake a sharper photo."]);
+ if(type==="aadhaar"){
+  const m=text.match(/\b([2-9]\d{3})[ -]?(\d{4})[ -]?(\d{4})\b/);
+  if(m) out.push(verhoeff(m[1]+m[2]+m[3])?["ok","Aadhaar number passes its built-in checksum"]:["warn","Aadhaar number fails its checksum","A digit may be misread. Retake a sharper photo and compare with your card."]);
+  else if(/[X*]{4}[ -]?[X*]{4}/i.test(text)) out.push(["ok","Masked Aadhaar found (checksum not possible)"]);
+  else out.push(["warn","Aadhaar number not found","Make sure the full front of the card is in the photo."]);
+ }
+ if(type==="bank"){
+  out.push(/\b[A-Z]{4}0[A-Z0-9]{6}\b/.test(text)?["ok","IFSC code is readable"]:["warn","IFSC code not read","Include the full first page of the passbook."]);
+  const a=text.match(/\b\d{9,18}\b/);
+  out.push(a?["ok","Account number found (ends "+a[0].slice(-4)+")"]:["warn","Account number not found","Include the page that shows the account number."]);
+  if(/\bjoint\b|\bJT\b|either or survivor|former or survivor/i.test(text)) out.push(["bad","This may be a joint account","Schemes like Subhadra need a single-holder account."]);
+ }
+ if(type==="income"){
+  const d=gotDates(text).filter(x=>x<=new Date()).sort((a,b)=>b-a)[0];
+  out.push(!d?["warn","Issue date not found","Check that the certificate is recent."]:Date.now()-d>365*864e5?["bad","Certificate looks older than 12 months"]:["ok","Certificate date looks recent"]);
+  const amt=text.match(/(?:rs\.?|₹|inr)\s*([\d,]{4,})|annual income\D{0,30}([\d,]{4,})/i);
+  out.push(amt?["ok","Annual income read: ₹"+(amt[1]||amt[2])]:["warn","Annual income amount not found","Make sure the amount line is visible."]);
+  if(!/tahasildar|tahsildar|revenue|authority/i.test(text)) out.push(["warn","Issuing officer not found","Include the page with the signature and seal."]);
+ }
+ if(type==="ror"){
+  out.push(/(khata|khatiyan|ଖାତା|ଖତିୟାନ)\D{0,12}\d+/i.test(text)?["ok","Khata number found"]:["warn","Khata number not found","Include the top of the record."]);
+  out.push(/(plot|ପ୍ଲଟ)\D{0,12}\d+/i.test(text)?["ok","Plot number found"]:["warn","Plot number not found","Include the plot table."]);
+ }
+ if(type==="ration"&&!/NFSA|SFSS|AAY|priority|food security/i.test(text)) out.push(["warn","Card category not found","Include the part that shows the category (NFSA or SFSS)."]);
+ if(type==="jobcard"&&/MGNREG/i.test(text)) out.push(["ok","Old MGNREGS card read","MGNREGA was replaced by VB-G RAM G from 1 July 2026. Keep this card until a new one is issued, and ask the Panchayat about e-KYC."]);
+ if(type==="mcp"&&!gotDates(text).length) out.push(["warn","No LMP or delivery date found","Include the page with LMP and EDD dates."]);
+ if(type==="admission"&&!/\d{3,}/.test(text)) out.push(["warn","Fee amount not found","Ask for a receipt that shows the amount."]);
+ if(type==="vending"&&!/\d{3,}/.test(text)) out.push(["warn","Certificate number not found","Include the part with the certificate or LoR number."]);
+ return out;
+}
+
+const VD=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+const VP=[[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+function verhoeff(num){let c=0;[...num].reverse().forEach((ch,i)=>{c=VD[c][VP[i%8][+ch]]});return c===0}
+
+function enhance(src){
+ const c=document.createElement("canvas");c.width=src.width;c.height=src.height;
+ const x=c.getContext("2d");x.drawImage(src,0,0);
+ const im=x.getImageData(0,0,c.width,c.height),d=im.data,h=new Array(256).fill(0);
+ for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=.299*d[i]+.587*d[i+1]+.114*d[i+2];h[d[i]|0]++}
+ const n=d.length/4;let a=0,lo=0,hi=255;
+ for(;lo<255&&(a+=h[lo])<n*.02;lo++);a=0;for(;hi>0&&(a+=h[hi])<n*.02;hi--);
+ const k=255/Math.max(1,hi-lo);
+ for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,(d[i]-lo)*k));
+ x.putImageData(im,0,0);return c;
+}
+
+const mask=t=>t.replace(/\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/g,"[ID Redacted]").replace(/\b\d{9,18}\b/g,"[Number Redacted]");
+
+function show(card,list){
+ list=list.map(r=>r[0]==="ok"||r[3]?r:[r[0],r[1],((r[2]||"")+" "+(FIX[card.type]||"")).trim()]);
+ const level=list.some(r=>r[0]==="bad")?"bad":list.some(r=>r[0]==="warn")?"warn":"ok";
+ card.className="doc "+level; card.state=list; card.passed=level==="ok";
+ const ul=el("ul");
+ for(const [lv,msg,fix] of list){const li=el("li",{ok:"✓ ",warn:"! ",bad:"✕ "}[lv]+msg,lv);if(fix)li.append(el("small",fix));ul.append(li)}
+ card.querySelector(".result").replaceChildren(el("p",{ok:"✓ Looks correct",warn:"! Please check these",bad:"✕ Needs correction"}[level],"verdict "+level),ul);
+ if(level==="ok") card.querySelector(".result").append(el("small","Pre-check only. It cannot prove a document is genuine."));
+ if(level==="warn"){
+  const l=el("label"), box=el("input"); box.type="checkbox";
+  box.onchange=()=>{card.passed=box.checked;update()};
+  l.append(box," I checked these warnings on my paper and it is correct");
+  card.querySelector(".result").append(l);
+ }
+ update();
+}
+
+const cards=()=>[...$("#docs").children];
+const problems=()=>cards().filter(c=>c.state&&!c.passed).flatMap(c=>c.state.filter(r=>r[0]!=="ok").map(r=>[c.title,r]));
+
+function update(){
+ clearTimeout(closing);
+ const all=cards(), passed=all.filter(c=>c.passed).length, left=all.filter(c=>!c.state).length, list=problems();
+ $("#bar").value=passed/all.length;
+ $("#status").textContent=passed+" of "+all.length+" verified"+(left?", "+left+" still to upload":"");
+ $("#todo").hidden=!list.length;
+ const ul=el("ul");
+ for(const [doc,[lv,msg,fix]] of list) ul.append(el("li",doc+": "+msg+(fix?". How to fix: "+fix:""),lv));
+ $("#todo").replaceChildren(el("h2","Corrections to make"),ul,el("p","Fix these and upload that document again, or note them down and end the check."));
+ if(passed===all.length){
+  $("#status").textContent="All documents passed. Deleting your data in 5 seconds…";
+  closing=setTimeout(()=>finish(),5000);
+ }
+}
+
+function finish(){
+ const all=cards(), ok=all.every(c=>c.passed), left=all.filter(c=>!c.state).map(c=>c.title);
+ // Only generic fix instructions are kept on screen, never names or numbers.
+ const fixes=problems().map(([doc,[,,fix]])=>doc+": "+(fix||"check this document"));
+ left.forEach(t=>fixes.push(t+": not checked yet"));
+ wipe();
+ const ul=el("ul"); fixes.forEach(f=>ul.append(el("li",f)));
+ const again=el("button","Start a new check");
+ again.onclick=()=>{$("#receipt").hidden=true;$("#app").hidden=false};
+ $("#receipt").replaceChildren(el("div","Data deleted","stamp"),el("h2",ok?"All documents passed the pre-check":"Still to fix before you apply"),ul,el("p","Final approval is always by the scheme office, which verifies your original documents."),again);
+ $("#app").hidden=true; $("#receipt").hidden=false;
+}
+
+async function check(card,type,file){
+ const mine=session, id=card.run=(card.run||0)+1, scheme=$("#scheme").value;
+ const stale=()=>mine!==session||id!==card.run;
+ const say=t=>card.querySelector(".result").replaceChildren(el("p",t));
+ card.className="doc"; card.state=null; card.passed=false; card.type=type; update(); say("Checking photo quality…");
+ try{
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>15e6) return show(card,[["bad","Unsupported file","Use a JPG, PNG or WebP photo under 15 MB. For a PDF, take a screenshot of it."]]);
+  const prep=await prepare(file), ocr=prep.ocr, notes=prep.notes.map(n=>[...n,1]);
+  if(stale())return;
+  if(notes.some(n=>n[0]==="bad")) return show(card,notes);
+  say("Reading with on-device AI. The first time takes longer…");
+  card.querySelector(".result").append(el("div",null,"scan"));
+  const job=queue.then(async()=>{
+   if(stale())return null;
+   const w=await getWorker();let r=(await w.recognize(ocr)).data;
+   if(r.confidence<65&&!stale()){const r2=(await w.recognize(enhance(ocr))).data;if(r2.confidence>r.confidence)r=r2}
+   return r;
+  });
+  queue=job.catch(()=>{});
+  const data=await job; ocr.width=ocr.height=0;
+  if(!data||stale())return;
+  const text=data.text, results=[...notes,...analyse(type,text,scheme)];
+  if(data.confidence<50) results.push(["warn","Text was hard to read","Check these results by hand."]);
+  const extra=[];
+  if(type==="aadhaar"){
+   const m=text.match(/(?:DOB|Date of Birth)\D{0,15}(\d{2}[\/.-]\d{2}[\/.-]\d{4})/i);
+   const y=text.match(/(?:Year of Birth|YoB)\D{0,10}(\d{4})/i);
+   const at=results.length;
+   results.push(dobCheck(scheme,toDate(m&&m[1]),y&&+y[1]));
+   const label=el("label","Date misread? Type it as DD/MM/YYYY"), input=el("input");
+   input.type="text"; label.append(input);
+   input.onchange=()=>{const d=toDate(input.value.trim());if(!d)return;results[at]=dobCheck(scheme,d);show(card,results);card.querySelector(".result").append(...extra)};
+   extra.push(label);
+  }
+  const det=el("details"); det.append(el("summary","Text that was read, "+Math.round(data.confidence)+"% confidence (numbers hidden)"),el("pre",mask(text))); extra.push(det);
+  show(card,results); card.querySelector(".result").append(...extra);
+ }catch(e){
+  if(!stale()) show(card,[["bad","Could not read this file","Use a JPG or PNG photo. The first run also needs internet to load the AI model."]]);
+ }
+}
+
+function render(){
+ session++; clearTimeout(closing);
+ $("#docs").replaceChildren(...SCHEMES[$("#scheme").value][1].split(" ").map(spec=>{
+  const types=spec.split("|"), title=types.map(t=>DOCS[t][0]).join(" or ");
+  const card=el("section",null,"doc"); card.append(el("h2",title));
+  Object.defineProperty(card,"title",{value:title});
+  for(const type of types){
+   const drop=el("label","Drop or choose a photo of your "+DOCS[type][0],"drop"), input=el("input");
+   input.type="file"; input.accept="image/jpeg,image/png,image/webp";
+   input.onchange=()=>{const f=input.files[0];if(f)check(card,type,f);input.value=""};
+   drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+   drop.ondragleave=()=>drop.classList.remove("over");
+   drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");const f=e.dataTransfer.files[0];if(f)check(card,type,f)};
+   drop.append(input); card.append(drop);
+  }
+  card.append(el("div",null,"result"));
+  return card;
+ }));
+ update();
+}
+
+async function wipe(){
+ $("#name").value=""; render(); queue=Promise.resolve();
+ const old=worker; worker=null;
+ if(old) try{(await old).terminate()}catch(e){}
+}
+function idle(){clearTimeout(timer);timer=setTimeout(()=>{if(cards().some(c=>c.state))finish();else wipe()},3e5)}
+
+for(const [key,[title]] of Object.entries(SCHEMES)) $("#scheme").add(new Option(title,key));
+$("#scheme").onchange=render;
+$("#wipe").onclick=finish;
+["click","input","change"].forEach(e=>addEventListener(e,idle));
+render(); idle();
+</script>
+</body>
+</html>

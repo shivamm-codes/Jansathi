@@ -1,0 +1,1016 @@
+[
+  {
+    "scheme_id": "odisha_subhadra_yojana",
+    "name": {
+      "en": "Subhadra Yojana",
+      "or": "ସୁଭଦ୍ରା ଯୋଜନା",
+      "hi": "सुभद्रा योजना"
+    },
+    "level": "state",
+    "category": "women_empowerment",
+    "benefit_summary": "Rs 10,000/year paid in two Rs 5,000 DBT instalments (Raksha Bandhan and International Women's Day), totaling Rs 50,000 over 5 years.",
+    "grievance_tags": [
+      "financial help for housewife in Odisha",
+      "women cash assistance scheme",
+      "money for household expenses for women",
+      "mahila sahayata yojana Odisha",
+      "small livelihood support for women",
+      "subhadra card dbt payment"
+    ],
+    "eligibility": {
+      "state_required": "Odisha",
+      "min_age": 21,
+      "max_age": 59,
+      "gender": "female",
+      "rural_urban": "both",
+      "max_annual_income_inr": 250000,
+      "allowed_occupations": ["any"],
+      "required_all_flags": ["has_aadhaar_dbt_bank"],
+      "required_any_flags": ["has_ration_card_nfsa_sfss"],
+      "age_cutoff_rules": {
+        "financial_year": "2026-27",
+        "qualifying_date": "2026-04-01",
+        "earliest_dob": "1966-04-02",
+        "latest_dob": "2005-04-01",
+        "authoritative_doc": "aadhaar_card",
+        "scheme_end_fy": "2028-29",
+        "benefit_duration_note": "Applicants turning 21 on or before 01.04.2026 receive Rs 10,000/year only for the remaining years of the scheme period (no retroactive instalments for prior years). Women completing 60 years on or before 31.03.2026 are ineligible for remaining instalments."
+      }
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": true,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": true,
+      "exclude_non_commercial_four_wheeler": true,
+      "max_irrigated_land_acres": 5,
+      "max_non_irrigated_land_acres": 10,
+      "max_existing_monthly_govt_aid_inr": 1499,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Honorarium workers (ASHA, Anganwadi Worker, Community Resource Person, Master Book Keeper, etc.) and workers engaged through outsourcing agencies ARE eligible if they meet all other criteria.",
+        "Ward Members and Councillors in ULBs/PRIs are NOT excluded.",
+        "Owners of tractors, mini-trucks, small commercial vehicles, and similar light goods vehicles are NOT excluded."
+      ],
+      "exclusion_checklist": [
+        "Applicant or family member (per NFSA/SFSS family definition) is a current or former MP or MLA.",
+        "Applicant or family member is an income tax payer.",
+        "Applicant or family member is an elected public representative in any ULB or PRI (excluding Ward Member / Councillor).",
+        "Applicant or family member is a regular/contractual employee or pensioner of State/Central Govt, PSU, Board, or Local Body.",
+        "Applicant or family member is an elected, nominated, or appointed representative in any State/Central Govt Department, Undertaking, Board, or Organization.",
+        "Applicant or family member owns a private 4-wheeler motor vehicle (excluding tractors, mini-trucks, and light commercial goods vehicles).",
+        "Family owns more than 5 acres of irrigated land or more than 10 acres of non-irrigated land.",
+        "Applicant receives Rs 1,500/month (or Rs 18,000/year) or more under any other State or Central Government financial assistance scheme."
+      ]
+    },
+    "stackable_with": ["odisha_cm_kisan", "central_pm_kisan"],
+    "required_documents": [
+      { "doc_code": "aadhaar_card", "mandatory": true, "alternative_doc_codes": [] },
+      { "doc_code": "ration_card", "mandatory": true, "alternative_doc_codes": ["income_cert"] },
+      { "doc_code": "dbt_bank_passbook", "mandatory": true, "alternative_doc_codes": [] },
+      { "doc_code": "residence_cert", "mandatory": false, "alternative_doc_codes": ["electricity_bill"] }
+    ],
+    "common_rejection_traps": [
+      "Bank account is a joint account instead of a single-holder Aadhaar-seeded DBT account",
+      "Aadhaar DOB places applicant outside the 21 to under-60 age window (Aadhaar DOB is final)",
+      "Applicant already receives Rs 1,500/month or more from another government pension or scholarship"
+    ],
+    "official_url": "https://subhadra.odisha.gov.in",
+    "last_verified": "2026-12-08"
+  },
+  {
+    "scheme_id": "odisha_cm_kisan",
+    "name": {
+      "en": "CM-KISAN Yojana",
+      "or": "ମୁଖ୍ୟମନ୍ତ୍ରୀ କିଷାନ ଯୋଜନା",
+      "hi": "मुख्यमंत्री किसान योजना"
+    },
+    "level": "state",
+    "category": "agriculture",
+    "benefit_summary": "Rs 4,000/year (Rs 2,000 each for Kharif and Rabi seasons) via DBT for rural Small & Marginal Farmers and sharecroppers to buy seeds, fertilizers, pesticides, and cover labour costs; or one-time Rs 12,500 in 3 instalments for rural Landless Agricultural Households for allied livelihoods (goat rearing, poultry, duckery, fishery, mushroom, beekeeping, dairy, or tasar farming).",
+    "grievance_tags": [
+      "money for seeds fertilizers and pesticides Odisha",
+      "small and marginal farmer cultivation support",
+      "sharecropper actual cultivator financial aid",
+      "landless agricultural labourer livelihood support",
+      "goat rearing poultry duckery mushroom beekeeping dairy fishery grant Odisha",
+      "chasi sahayata yojana Odisha",
+      "kheti ke liye sarkari madad",
+      "rural farmer debt relief cash assistance"
+    ],
+    "eligibility": {
+      "state_required": "Odisha",
+      "min_age": 18,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "rural",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "small_marginal_farmer",
+        "landless_agri_labourer"
+      ],
+      "required_all_flags": [
+        "has_ration_card_nfsa_sfss",
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": true,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": true,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Both loanee and non-loanee rural Small & Marginal Farmers, as well as sharecroppers (actual cultivators), are eligible.",
+        "Rural Landless Agricultural Households depending on agriculture as their main activity qualify for Rs 12,500 in 3 instalments plus skill training across 9 allied livelihood options.",
+        "Children of eligible CM-KISAN beneficiaries pursuing technical or professional courses qualify separately for the Krishi Vidya Nidhi Yojana scholarship."
+      ],
+      "exclusion_checklist": [
+        "Applicant is a minor (below 18 years of age).",
+        "Applicant name fetched from UIDAI during e-KYC does not match the name on the Aadhaar card.",
+        "Applicant is a Medium or Large farmer.",
+        "Multiple members are applying from the same family.",
+        "Farmer, spouse, or any family member is an income tax payer.",
+        "Farmer, spouse, or any family member is a serving or retired Government/PSU/other agency employee or pensioner.",
+        "Death case (deceased applicant/beneficiary).",
+        "Former or present holders of constitutional posts, Ministers/State Ministers, MPs (Lok Sabha/Rajya Sabha), MLAs/MLCs, Mayors of Municipal Corporations, or Chairpersons of District Panchayats.",
+        "Registered professionals including Doctors, Engineers, Lawyers, Chartered Accountants, and Architects.",
+        "Farmers belonging to urban areas.",
+        "Farmers without a valid Ration Card issued by the Food Supplies & Consumer Welfare (F.S. & C.W.) Department.",
+        "Failure to submit category verification documents (land records for SF/MF or MGNREGS Job Card for LAH)."
+      ]
+    },
+    "stackable_with": [
+      "central_pm_kisan",
+      "odisha_subhadra_yojana",
+      "odisha_krishi_vidya_nidhi"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "ration_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "land_ror",
+        "mandatory": true,
+        "alternative_doc_codes": [
+          "job_card"
+        ]
+      }
+    ],
+    "common_rejection_traps": [
+      "Name mismatch between Aadhaar card and UIDAI e-KYC record triggers automatic sanitization exclusion.",
+      "Pending mandatory e-KYC, land seeding, or NPCI bank seeding required for Aadhaar Payment Bridge (DBT) disbursement.",
+      "Submitting offline/hard-copy forms — only online applications via the CM-KISAN portal are accepted.",
+      "Wrong category proof uploaded (Small & Marginal Farmers must upload land records; Landless Agricultural Households must upload their MGNREGS Job Card).",
+      "Applicant resides in an urban area or lacks a valid F.S. & C.W. Department Ration Card."
+    ],
+    "official_url": "https://cmkisan.odisha.gov.in",
+    "last_verified": "2026-12-09"
+  },
+  {
+    "scheme_id": "central_pm_kisan",
+    "name": {
+      "en": "PM-KISAN Samman Nidhi",
+      "or": "ପିଏମ୍-କିଷାନ ସମ୍ମାନ ନିଧି",
+      "hi": "पीएम-किसान सम्मान निधि"
+    },
+    "level": "central",
+    "category": "agriculture",
+    "benefit_summary": "Rs 6,000/year paid in three Rs 2,000 DBT instalments every 4-month trimester (April-July, August-November, December-March) to all eligible landholding farmer families across India, regardless of landholding size.",
+    "grievance_tags": [
+      "central government farmer income support",
+      "6000 rupees per year for landholding farmers",
+      "need financial help for crop inputs and domestic farm expenses",
+      "kisan samman nidhi eligibility and ekyc",
+      "agriculture cash benefit India rural and urban farmers",
+      "inherited agricultural land farmer scheme"
+    ],
+    "eligibility": {
+      "state_required": null,
+      "min_age": null,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "both",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "any"
+      ],
+      "required_all_flags": [
+        "owns_agricultural_land",
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": true,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": true,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Covers ALL landholding farmer families (rural and urban) irrespective of landholding size—medium and large farmers are eligible if not otherwise excluded.",
+        "Serving or retired Multi Tasking Staff (MTS) / Class IV / Group D employees ARE eligible.",
+        "Superannuated/retired pensioners drawing a monthly pension of LESS than Rs 10,000 ARE eligible.",
+        "Land ownership acquired after 01.02.2019 IS eligible if acquired strictly through inheritance/succession due to the death of the landowner (including surviving spouse or minor children).",
+        "Family is strictly defined as husband, wife, and minor children—an adult child holding separate cultivable land qualifies as an independent farmer family.",
+        "Alternate community/lineage land verification applies in Manipur, Nagaland, and Jharkhand."
+      ],
+      "exclusion_checklist": [
+        "All Institutional Landholders.",
+        "Non-Resident Indians (NRIs) under the Income Tax Act, 1961 (for new beneficiaries).",
+        "Any member of the farmer family (husband, wife, minor children) is a former or present holder of a constitutional post.",
+        "Any family member is a former or present Minister/State Minister, MP (Lok Sabha/Rajya Sabha), MLA/MLC, Mayor of a Municipal Corporation, or Chairperson of a District Panchayat.",
+        "Any family member is a serving or retired officer/employee of Central/State Govt Ministries/Offices/Departments, Central/State PSEs, Autonomous Institutions, or regular Local Body staff (EXCLUDING MTS / Class IV / Group D employees).",
+        "Any family member is a superannuated/retired pensioner with a monthly pension of Rs 10,000 or more (EXCLUDING MTS / Class IV / Group D employees).",
+        "Any family member paid Income Tax in the last assessment year.",
+        "Any family member is a Doctor, Engineer, Lawyer, Chartered Accountant, or Architect registered with a professional body and actively practicing.",
+        "Cultivable land was acquired after 01.02.2019 via Sale Deed, Partition Deed, or Gift Deed (non-inheritance transfers exclude the transferee, and exclude the transferor if no cultivable land remains).",
+        "More than one member from the same farmer family (husband, wife, and minor children) claiming benefits simultaneously."
+      ]
+    },
+    "stackable_with": [
+      "odisha_cm_kisan",
+      "odisha_subhadra_yojana",
+      "odisha_krishi_vidya_nidhi"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "land_ror",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      }
+    ],
+    "common_rejection_traps": [
+      "Mandatory Aadhaar-based e-KYC (OTP, CSC biometric, or face authentication) or land record seeding not completed.",
+      "Aadhaar-linked bank account is a loan account instead of a valid savings/DBT account (Scheduled Bank, Post Office, Rural Bank, or Cooperative Bank).",
+      "Land ownership acquired after 01.02.2019 through purchase, gift, or partition (payments are actively withheld pending physical verification).",
+      "Duplicate claims by both husband and wife (or parent and minor child) within the same farmer family.",
+      "Incorrect self-declaration triggers mandatory recovery of transferred instalments and penal action."
+    ],
+    "official_url": "https://pmkisan.gov.in",
+    "last_verified": "2026-12-09"
+  },
+  {
+    "scheme_id": "odisha_krishi_vidya_nidhi",
+    "name": {
+      "en": "Krishi Vidya Nidhi Yojana (CM-KISAN Scholarship)",
+      "or": "କୃଷି ବିଦ୍ୟାନିଧି ଯୋଜନା",
+      "hi": "कृषि विद्या निधि योजना"
+    },
+    "level": "state",
+    "category": "education",
+    "benefit_summary": "Annual DBT scholarship for children of CM-KISAN beneficiaries in Medical, Engineering, Agriculture & Allied, Nursing, Diploma, ITI, or PhD courses: full admissible fees in Odisha Govt institutes; Govt-approved fee structure in AISHE-coded private institutes; actual fees up to Rs 1,00,000/year in Premier Govt institutes (inside or outside Odisha); plus mess/hostel aid of Rs 1,200/month (UG/PG/PhD/Premier) or Rs 1,000/month (Diploma/Polytechnic/ITI) for 10 months.",
+    "grievance_tags": [
+      "college fee scholarship for farmer children Odisha",
+      "medical engineering nursing diploma ITI financial aid",
+      "unable to pay technical college hostel and tuition fees",
+      "CM-KISAN beneficiary student scholarship",
+      "PhD scholarship for farmer family Odisha",
+      "higher education loan debt prevention for farmers"
+    ],
+    "eligibility": {
+      "state_required": "Odisha",
+      "min_age": null,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "both",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "student"
+      ],
+      "required_all_flags": [
+        "is_cm_kisan_child",
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": true,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": true,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Applies to Govt institutions, private institutions in Odisha with a valid AISHE code, and Premier Govt institutions both inside and outside Odisha.",
+        "PhD scholars in Odisha Govt technical/professional institutes receiving another fellowship remain eligible, but the other fellowship amount is deducted from the recommended course fees and the balance is disbursed."
+      ],
+      "exclusion_checklist": [
+        "Parent is not an eligible CM-KISAN beneficiary.",
+        "Course is not an eligible technical or professional course (Medical, Engineering, Agriculture & Allied, Nursing, Diploma, ITI, or technical/professional PhD).",
+        "Private college in Odisha does not possess a valid AISHE code.",
+        "Caution money and other refundable institutional deposits are excluded from reimbursement."
+      ]
+    },
+    "stackable_with": [
+      "odisha_cm_kisan",
+      "central_pm_kisan"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "cm_kisan_id",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "college_bonafide_or_admission",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      }
+    ],
+    "common_rejection_traps": [
+      "Private institute lacks a valid AISHE code or charges above the A&FE Department approved fee structure.",
+      "Claiming refundable caution money or deposits, which are excluded.",
+      "Not reporting an existing PhD fellowship/stipend (which must be adjusted against the sanctioned fee amount).",
+      "Student bank account not seeded for direct DBT credit."
+    ],
+    "official_url": "https://scholarship.odisha.gov.in",
+    "last_verified": "2026-12-09"
+  },
+
+  {
+    "scheme_id": "odisha_pmjay_gjay",
+    "name": {
+      "en": "Gopabandhu Jan Arogya Yojana (PMJAY-GJAY)",
+      "or": "ଗୋପବନ୍ଧୁ ଜନ ଆରୋଗ୍ୟ ଯୋଜନା",
+      "hi": "गोपबंधु जन आरोग्य योजना (पीएमजेएवाई-जीजेएवाई)"
+    },
+    "level": "state",
+    "category": "health",
+    "benefit_summary": "Free healthcare without any annual limit at Odisha Government health facilities for all residents, plus cashless hospitalization up to Rs 5 lakh/family/year at empanelled private hospitals inside and outside Odisha (with an additional Rs 5 lakh for women members after the family limit is exhausted, totaling Rs 10 lakh). Merged with Ayushman Bharat PM-JAY in 2025 covering surgery, diagnostics, medicines, ICU, cancer treatment, dialysis, and blood bank services.",
+    "grievance_tags": [
+      "free hospital treatment and surgery Odisha",
+      "cashless medical insurance for poor family",
+      "unable to pay private hospital bill cancer dialysis ICU",
+      "BSKY GJAY Ayushman smart health card benefits",
+      "women 10 lakh healthcare coverage Odisha",
+      "emergency hospital admission without money",
+      "swasthya bima chikitsa sahayata Odisha"
+    ],
+    "eligibility": {
+      "state_required": "Odisha",
+      "min_age": null,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "both",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "any"
+      ],
+      "required_all_flags": [
+        "has_ration_card_nfsa_sfss"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": false,
+      "exclude_govt_employee": false,
+      "exclude_political_or_board_rep": false,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "All residents of Odisha can avail free healthcare services at Government health facilities with no annual coverage cap, even without a ration card.",
+        "No separate registration is required—eligible NFSA and SFSS families are automatically covered through government beneficiary databases, and existing BSKY/GJAY/PMJAY-GJAY Smart Health Card holders remain eligible.",
+        "Women beneficiaries receive an additional Rs 5 lakh coverage after the Rs 5 lakh family limit is exhausted (up to Rs 10 lakh total).",
+        "In emergency hospitalizations, treatment can start immediately and the Smart Health Card may be submitted within 72 hours of admission.",
+        "If a patient is seriously ill, bedridden, immobile, or in the ICU and cannot physically visit the Ayushman Bharat counter for fingerprint/iris authentication, a Biometric Waiver Form is accepted.",
+        "Integrated with Ayushman Bharat PM-JAY (merged in 2025), enabling cashless care at empanelled hospitals both inside and outside Odisha."
+      ],
+      "exclusion_checklist": [
+        "Families not covered under NFSA or SFSS records and not holding a valid PMJAY-GJAY / BSKY Smart Health Card are ineligible for cashless coverage at empanelled private hospitals.",
+        "Treatment at non-empanelled private hospitals is not covered.",
+        "Procedures outside approved PMJAY-GJAY treatment packages or lacking NHA pre-authorization approval are not covered.",
+        "Family member details not matching NFSA/SFSS database records can block cashless verification at the hospital helpdesk."
+      ]
+    },
+    "stackable_with": [
+      "odisha_subhadra_yojana",
+      "odisha_cm_kisan",
+      "central_pm_kisan"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "smart_health_card",
+        "mandatory": true,
+        "alternative_doc_codes": [
+          "ration_card"
+        ]
+      },
+      {
+        "doc_code": "ration_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "medical_records",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      }
+    ],
+    "common_rejection_traps": [
+      "Family details on Aadhaar/Smart Health Card do not match NFSA/SFSS database records at the Swasthyamitra / Ayushman Bharat helpdesk.",
+      "Failure to submit the Smart Health Card within 72 hours in emergency hospitalization cases.",
+      "Missing biometric verification (fingerprint/iris) at admission or discharge without submitting a Biometric Waiver Form for ICU/bedridden patients.",
+      "Treating doctor's pre-authorization form missing the exact procedure package code, or medicine/consumable/implant forms lacking PMAM and Nodal Officer signatures (for AMRIT pharmacy supply).",
+      "Lost Smart Health Card not replaced beforehand at the nearest Mo Seva Kendra (helplines: 104 for general health, 155369 for Smart Health Card)."
+    ],
+    "official_url": "https://gjay.odisha.gov.in",
+    "last_verified": "2026-12-09"
+  },
+
+  {
+    "scheme_id": "odisha_antyodaya_gruha",
+    "name": {
+      "en": "Antyodaya Gruha Jojana (AGJ)",
+      "or": "ଅନ୍ତ୍ୟୋଦୟ ଗୃହ ଯୋଜନା",
+      "hi": "अंत्योदय गृह योजना"
+    },
+    "level": "state",
+    "category": "housing",
+    "benefit_summary": "Rs 1,20,000 DBT housing assistance in 3 instalments (Rs 40,000 at work order, Rs 65,000 at roof level, Rs 15,000 on completion) for eligible rural houseless or kutcha-house families to construct a pucca house of at least 25 sq. meters carpet area (including cooking space, excluding toilet). Includes up to 90/95 MGNREGS unskilled wage days (non-IAP/IAP districts) and early-completion incentives (originally Rs 20,000 within 4 months / Rs 10,000 within 6 months; enhanced in Oct 2026 to Rs 35,000 within 5 months / Rs 20,000 within 7 months, extended till 2029). Ongoing Biju Pucca Ghar Yojana works are also covered.",
+    "grievance_tags": [
+      "kutcha house roof leaking need pucca house Odisha",
+      "houseless rural family housing assistance Odisha",
+      "left out of PMAY Gramin rural housing list",
+      "house damaged by flood cyclone fire earthquake elephant attack",
+      "forest rights act FRA beneficiary pucca house grant",
+      "disabled main earning member rural house scheme",
+      "displaced by highway irrigation project or sea inundation housing",
+      "early house completion bonus incentive Odisha"
+    ],
+    "eligibility": {
+      "state_required": "Odisha",
+      "min_age": null,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "rural",
+      "max_annual_income_inr": 180000,
+      "allowed_occupations": [
+        "any"
+      ],
+      "required_all_flags": [
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": false,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": false,
+      "exclude_non_commercial_four_wheeler": true,
+      "max_irrigated_land_acres": 2.49,
+      "max_non_irrigated_land_acres": 4.99,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Standard eligible rural houseless/kutcha-house categories (Para 4.1.1): (a) Forest Rights Act 2006 (FRA) beneficiaries, (b) households whose main earning member is a PwD with minimum 40% disability, and (c) lower-income rural households left out of ongoing Government Rural Housing Schemes.",
+        "Calamity & relocation override (Para 4.1.2): Households whose houses were fully/severely damaged by natural or man-made calamities (fire, flood, cyclone, earthquake, elephant menace, communal/LWE violence, major law & order problems), victims of river/sea inundation needing relocation, households relocated for Government projects (highways, irrigation, etc.), and households relocated from sanctuaries/reserve forests ARE eligible even if staying in a pucca house or previously allotted a Government house (unless project-displaced families own a pucca house in another locality).",
+        "Early-completion incentives also apply to beneficiaries of PMAY-G, PM-JANMAN, and other Government-funded Rural Housing Schemes.",
+        "Landless eligible households are prioritized for house-site allotment by Revenue Authorities (joint BDO-Tahasildar review on the 1st Saturday of every month).",
+        "Allotment is preferably in the name of the female head of the household (or jointly with husband, or male head if no female spouse). Senior citizens, infirm, destitute, or PwD beneficiaries unable to supervise construction may request departmental construction in writing."
+      ],
+      "exclusion_checklist": [
+        "Household already stays in a pucca house (cement-bonded brick/stone walls and RCC roof capable of lasting 30+ years), unless covered under Para 4.1.2 calamity/relocation exceptions.",
+        "Any family member (spouse, dependent parents, children) is a regular Government, PSU, or Statutory Body employee or draws a service pension from them.",
+        "Household possesses a motorized four-wheeler.",
+        "Household possesses mechanized three-wheeler or four-wheeler agricultural equipment.",
+        "Household owns a non-agricultural enterprise registered with the Government.",
+        "Any family member earns more than Rs 15,000 per month (Rs 1,80,000/year).",
+        "Household owns 2.5 acres or more of irrigated land, or 5 acres or more of un-irrigated land.",
+        "Household has already availed housing assistance under any other Government Rural Housing Scheme (except Para 4.1.2 calamity/relocation cases).",
+        "Household relocated for a Government project owns a pucca house in another locality."
+      ]
+    },
+    "stackable_with": [
+      "odisha_subhadra_yojana",
+      "odisha_cm_kisan",
+      "central_pm_kisan",
+      "odisha_pmjay_gjay"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "ration_card",
+        "mandatory": true,
+        "alternative_doc_codes": [
+          "income_cert"
+        ]
+      },
+      {
+        "doc_code": "income_cert",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "land_ror",
+        "mandatory": false,
+        "alternative_doc_codes": [
+          "udid_card",
+          "job_card"
+        ]
+      }
+    ],
+    "common_rejection_traps": [
+      "No separate self-application form exists—beneficiaries are identified through government survey/BDO verification and pre-sanction geo-tagging of the existing house via the Ama Ghara Mobile App linked to rhodisha.gov.in (Rural Housing Toll-Free Helpline: 06746817777).",
+      "Contractors are strictly prohibited; the beneficiary must construct the core house (minimum 25 sq. meters carpet area excluding toilet) within 12 months of the 1st instalment and paint the scheme logo on the front wall upon completion.",
+      "Landless households occupying valuable Government land (such as National Highway sides) cannot be sanctioned until Revenue Authorities allot an alternate house site.",
+      "Building on a family member's plot without a No Objection Certificate (NOC) from co-shareholders, or missing category certificates (FRA Patta, >=40% PwD certificate, or calamity/displacement verification by BDO/authority).",
+      "Any family member earning above Rs 15,000/month or owning mechanized 3/4-wheeler agricultural equipment disqualifies the entire household."
+    ],
+    "official_url": "https://rhodisha.gov.in",
+    "last_verified": "2026-12-09"
+  },
+
+  {
+    "scheme_id": "odisha_madhu_babu_pension",
+    "name": {
+      "en": "Madhu Babu Pension Yojana (MBPY)",
+      "or": "ମଧୁବାବୁ ପେନସନ୍ ଯୋଜନା",
+      "hi": "मधु बाबू पेंशन योजना"
+    },
+    "level": "state",
+    "category": "social_security",
+    "benefit_summary": "Monthly social security pension for vulnerable permanent residents of Odisha under MBPY Rules, 2026: Rs 1,000/month for Old Age (60-79 yrs), 40%-59% disability, and all other eligible categories; Rs 1,200/month for 60%-79% disability; and Rs 3,500/month for senior citizens aged 80+ or persons with 80% or more disability.",
+    "grievance_tags": [
+      "old age senior citizen monthly pension Odisha",
+      "widow divorced or deserted woman pension assistance",
+      "unmarried woman above 30 financial support Odisha",
+      "person with disability PwD handicap monthly pension",
+      "transgender person social security pension Odisha",
+      "leprosy patient or HIV AIDS pension support",
+      "COVID orphan child pension Odisha",
+      "bardhakya bhatta bidhaba bhatta Madhu Babu pension"
+    ],
+    "eligibility": {
+      "state_required": "Odisha",
+      "min_age": null,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "both",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "any"
+      ],
+      "required_all_flags": [],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": true,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": false,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Covers 9 specific Odisha domicile categories under Rule 6(a): (1) Old Age 60+ yrs (OAP), (2) Widow of any age (WP, includes WP-AIDS & COVID widows), (3) Cured Leprosy Patient with visible deformity of any age (CLP), (4) Person with benchmark disability under RPwD Act 2016 unable to do normal work of any age (DP), (5) AIDS patient identified by Odisha State AIDS Control Society (DP-AIDS), (6) Unmarried Woman above 30 yrs (UMW), (7) Deserted or Divorcee woman, (8) Transgender person with Section-6 Identity Certificate under the 2019 Act (TG), and (9) COVID-affected orphan child.",
+        "The Rs 60,000/year family income ceiling does NOT apply to Persons with Disability (DP), Widows (WP), Deserted/Divorcee women, or AIDS patients (DP-AIDS), provided neither the applicant nor any family member is an income tax payer or serving/retired government servant.",
+        "For Unmarried Women above 30 yrs, eligibility checks only INDIVIDUAL annual income (not exceeding Rs 60,000/year, Tahasildar certified) irrespective of family income.",
+        "Where both husband and wife independently meet the eligibility rules, EACH spouse is eligible for a separate pension.",
+        "Extreme hard cases unable to visit the disbursement site on Jana Seva Divas (15th of every month) are entitled to doorstep pension delivery within 7 days."
+      ],
+      "exclusion_checklist": [
+        "Applicant is not a permanent resident / domicile of Odisha.",
+        "Family has any member earning more than Rs 60,000 per annum (certified by Tahasildar), where the income ceiling applies (OAP, CLP, TG, COVID orphan); or for Unmarried Women (>30), individual income exceeds Rs 60,000/year.",
+        "Applicant or any family member is an income tax payer or a serving or retired Government servant.",
+        "Applicant has been convicted of any criminal offence involving moral turpitude.",
+        "Applicant is already in receipt of any other pension from the Union Government, State Government, or any organization aided by either Government.",
+        "Pension ceases upon remarriage (widow/divorcee), marriage (unmarried woman), permanent relocation outside Odisha, or failure to collect pension for 3 consecutive months."
+      ]
+    },
+    "stackable_with": [
+      "odisha_pmjay_gjay",
+      "odisha_cm_kisan",
+      "central_pm_kisan",
+      "odisha_antyodaya_gruha"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "residence_cert",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "income_cert",
+        "mandatory": false,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "udid_card",
+        "mandatory": false,
+        "alternative_doc_codes": [
+          "age_or_death_cert",
+          "medical_records"
+        ]
+      }
+    ],
+    "common_rejection_traps": [
+      "Age is auto-verified via Aadhaar from UIDAI on the Unified Pension Management Portal (upmp.odisha.gov.in)—an incorrect DOB on Aadhaar will reject Old Age (60+) or Unmarried Woman (>30) claims.",
+      "Annual family/individual income certificate must be issued by the concerned Tahasildar (required for all categories except WP, DP, Divorcee, and DP-AIDS).",
+      "Unmarried Woman (Annexure-A) and Divorcee/Destitute Woman (Annexure-B) declarations must be signed by parents/guardian, certified by the local Anganwadi Worker (AWW), and verified by the PEO/Ward Officer.",
+      "Missing category-specific statutory proof: latest percentage Disability Certificate (for DP), husband's Death Certificate (for WP), Competent Authority Leprosy Medical Certificate (for CLP), OSACS recommendation (for DP-AIDS), or Section-6 Transgender Identity Certificate (for TG).",
+      "Failure to submit the mandatory annual Digital Life Certificate via the SSEPD Beneficiary Authentication App, or missing 3 consecutive monthly disbursements (SSEPD Helpline: 0674-2392803; rejections can be appealed to Sub-Collector/Collector/Commissioner)."
+    ],
+    "official_url": "https://upmp.odisha.gov.in",
+    "last_verified": "2026-12-09"
+  },
+
+  {
+    "scheme_id": "central_pmmvy",
+    "name": {
+      "en": "Pradhan Mantri Matru Vandana Yojana (PMMVY 2.0)",
+      "or": "ପ୍ରଧାନମନ୍ତ୍ରୀ ମାତୃ ବନ୍ଦନା ଯୋଜନା",
+      "hi": "प्रधानमंत्री मातृ वंदना योजना"
+    },
+    "level": "central",
+    "category": "maternity",
+    "benefit_summary": "Direct Benefit Transfer (DBT) maternity cash incentive under Mission Shakti (Samarthya) for partial wage-loss compensation and maternal nutrition: Rs 5,000 in 2 instalments for the first living child (Rs 3,000 after pregnancy registration and at least one ANC within 6 months of LMP; Rs 2,000 after childbirth registration and completion of first-cycle / 14-week universal immunization) and Rs 6,000 in a single instalment for the second child if it is a girl child. Additional Janani Suraksha Yojana (JSY) incentives remain stackable upon institutional delivery, plus free nutrition meals via the local Anganwadi during pregnancy and 6 months post-childbirth.",
+    "grievance_tags": [
+      "pregnant woman financial assistance maternity benefit",
+      "cash support for first delivery and newborn vaccination",
+      "second girl child maternity cash incentive 6000",
+      "lactating mother wage loss compensation scheme",
+      "pregnancy nutrition and ANC checkup money",
+      "garbhavati mahila sahayata matru vandana yojana",
+      "Odisha MAMATA PMMVY maternity benefit"
+    ],
+    "eligibility": {
+      "state_required": null,
+      "min_age": 18,
+      "max_age": 54,
+      "gender": "female",
+      "rural_urban": "both",
+      "max_annual_income_inr": 800000,
+      "allowed_occupations": [
+        "any"
+      ],
+      "required_all_flags": [
+        "is_pregnant_or_lactating",
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [
+        "is_sc_st",
+        "has_udid_disability",
+        "has_bpl_card",
+        "has_ration_card_nfsa_sfss",
+        "has_eshram_card"
+      ],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": false,
+      "exclude_income_tax_payer": false,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": false,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Qualifies under ANY ONE of 10 socially/economically disadvantaged criteria: (1) SC/ST woman, (2) partially (40%+) or fully disabled Divyangjan woman, (3) BPL Ration Card holder, (4) Ayushman Bharat PM-JAY beneficiary, (5) e-Shram card holder, (6) woman farmer under PM-KISAN, (7) MGNREGA Job Card holder, (8) net family income less than Rs 8 lakh/year, (9) pregnant/lactating AWW, AWH, or ASHA worker, or (10) NFSA 2013 Ration Card holder.",
+        "Beneficiary age must be at least 18 years 7 months and less than 55 years at the time of childbirth (with LMP-to-childbirth window of LMP+140 to LMP+300 days).",
+        "In case of miscarriage or stillbirth, the woman is treated as a fresh beneficiary for any future pregnancy.",
+        "If a beneficiary delivers twins, triplets, or quadruplets in her second pregnancy and at least one child is a girl, she qualifies for the Rs 6,000 second girl child incentive.",
+        "Stackable with Janani Suraksha Yojana (JSY) for institutional deliveries (averaging ~Rs 6,000 combined for the first child). In Odisha, converged as MAMATA-PMMVY (mamata-pmmvy.odisha.gov.in) providing combined benefits of Rs 10,000 for a boy child and Rs 12,000 for a girl child."
+      ],
+      "exclusion_checklist": [
+        "Applicant is in regular employment with the Central Government, State Government, or a Public Sector Undertaking (PSU).",
+        "Applicant is already receiving similar paid maternity benefits under any other law or through her employer.",
+        "Second child is a male child (under central PMMVY 2.0, second-child benefits apply strictly if the second child is a girl; pregnancy registration during pregnancy is mandatory for the second child).",
+        "Application is submitted more than 270 days after the date of childbirth.",
+        "Beneficiary age at childbirth is below 18 years 7 months or 55 years and above.",
+        "Applicant does not satisfy any of the 10 disadvantaged-category criteria (including net family income of Rs 8 lakh/year or above with no qualifying card/status)."
+      ]
+    },
+    "stackable_with": [
+      "odisha_subhadra_yojana",
+      "odisha_pmjay_gjay",
+      "odisha_cm_kisan",
+      "central_pm_kisan"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "mcp_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "age_or_death_cert",
+        "mandatory": false,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "ration_card",
+        "mandatory": false,
+        "alternative_doc_codes": [
+          "income_cert",
+          "udid_card",
+          "job_card",
+          "smart_health_card"
+        ]
+      }
+    ],
+    "common_rejection_traps": [
+      "Missing the 270-day registration deadline from the date of childbirth, or failing to register during pregnancy for the second girl child benefit.",
+      "Using a joint/shared bank account instead of the beneficiary's personal, unshared Aadhaar-seeded Bank or Post Office (IPPB) account.",
+      "Incomplete Mother and Child Protection (MCP) Card—must clearly record Last Menstrual Period (LMP) date, at least one ANC check-up within 6 months of LMP, and completed first-cycle / 14-week vaccinations (BCG, OPV, DPT, Hepatitis-B).",
+      "Missing child birth registration certificate when claiming the 2nd instalment (first child) or single instalment (second girl child).",
+      "Failed Aadhaar authentication / facial recognition verification on the paperless PMMVY 2.0 portal (pmmvy.wcd.gov.in; toll-free helpline: 1515 / email: pmmvymwcd@gov.in)."
+    ],
+    "official_url": "https://pmmvy.wcd.gov.in",
+    "last_verified": "2026-12-09"
+  },
+
+  {
+    "scheme_id": "central_pm_vishwakarma",
+    "name": {
+      "en": "PM Vishwakarma Scheme",
+      "or": "ପିଏମ୍ ବିଶ୍ୱକର୍ମା ଯୋଜନା",
+      "hi": "पीएम विश्वकर्मा योजना"
+    },
+    "level": "central",
+    "category": "business_artisan",
+    "benefit_summary": "End-to-end Central Sector support (FY 2023-24 to FY 2027-28) for self-employed traditional artisans in 18 trades: PM Vishwakarma Certificate & ID Card; Basic Training (5-7 days / ~40 hrs) and Advanced Training (15+ days / 120 hrs) with free boarding/lodging and Rs 500/day DBT stipend; toolkit incentive up to Rs 15,000 via e-RUPI/e-voucher after Skill Assessment; collateral-free Enterprise Development Loans up to Rs 3 lakh at 5% fixed interest (Tranche 1 up to Rs 1 lakh for 18 months after Basic Training; Tranche 2 up to Rs 2 lakh for 30 months after repaying Tranche 1); Re 1 per digital transaction up to 100/month; plus marketing support, GeM/ONDC onboarding, and Udyam Assist formalization.",
+    "grievance_tags": [
+      "loan for carpenter blacksmith potter tailor barber cobbler mason",
+      "traditional artisan toolkit grant 15000 e-voucher",
+      "collateral free 5 percent interest business loan craftsperson",
+      "skill training stipend 500 per day for handloom and handicrafts worker",
+      "self employed unorganized artisan ID card and GeM ONDC marketing",
+      "goldsmith sculptor boat maker basket weaver fishing net maker loan",
+      "dhobi darzi lohar suthar kumhaar rajmistri sarkari yojana"
+    ],
+    "eligibility": {
+      "state_required": null,
+      "min_age": 18,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "both",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "traditional_artisan"
+      ],
+      "required_all_flags": [
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": true,
+      "exclude_income_tax_payer": false,
+      "exclude_govt_employee": true,
+      "exclude_political_or_board_rep": false,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [
+        "central_pm_svanidhi"
+      ],
+      "eligibility_exceptions": [
+        "Covers 18 notified family-based traditional trades (working with hands and tools in the unorganized sector on a self-employment basis): Carpenter (Suthar/Badhai), Boat Maker, Armourer, Blacksmith (Lohar), Hammer & Tool Kit Maker, Locksmith, Goldsmith (Sonar), Potter (Kumhaar), Sculptor (Moortikar/Stone Carver)/Stone Breaker, Cobbler (Charmkar)/Shoesmith/Footwear Artisan, Mason (Rajmistri), Basket/Mat/Broom Maker/Coir Weaver, Traditional Doll & Toy Maker, Barber (Naai), Garland Maker (Malakaar), Washerman (Dhobi), Tailor (Darzi), and Fishing Net Maker.",
+        "Applicants who availed MUDRA or PM SVANidhi loans within the past 5 years ARE eligible if they have fully repaid their loan.",
+        "If an applicant does not have a Ration Card, they remain eligible by submitting Aadhaar details of all family members (husband, wife, and unmarried children).",
+        "Beneficiaries with no prior credit history cannot be excluded from loans, and banks will not insist on a Credit Information Report for them; no prepayment penalty applies after 6 months of loan disbursement.",
+        "Enrolment through Common Service Centres (CSCs), registration, and issuance of the PM Vishwakarma Certificate/ID Card are completely free of charge."
+      ],
+      "exclusion_checklist": [
+        "Applicant is below 18 years of age on the date of registration.",
+        "Applicant is not actively engaged on a self-employment basis in one of the 18 notified traditional trades in the unorganized sector.",
+        "Applicant or any family member (husband, wife, unmarried children) is in Government service.",
+        "Another member from the same family (husband, wife, unmarried children) is already registered under PM Vishwakarma (strictly limited to 1 member per family).",
+        "Applicant availed a loan under similar Central/State self-employment credit schemes (PMEGP, PM SVANidhi, or MUDRA) within the past 5 years from the sanction date—unless a MUDRA or PM SVANidhi loan has been fully repaid.",
+        "Existing loan defaulters flagged in a Credit Information Report are excluded from the credit support component."
+      ]
+    },
+    "stackable_with": [
+      "odisha_subhadra_yojana",
+      "odisha_pmjay_gjay",
+      "odisha_cm_kisan",
+      "central_pm_kisan"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "ration_card",
+        "mandatory": false,
+        "alternative_doc_codes": [
+          "aadhaar_card"
+        ]
+      },
+      {
+        "doc_code": "pan_card",
+        "mandatory": false,
+        "alternative_doc_codes": []
+      }
+    ],
+    "common_rejection_traps": [
+      "Check active new-registration status at your nearest CSC or pmvishwakarma.gov.in first—the scheme reached its initial 30-lakh artisan registration target ahead of schedule (registered artisans continue receiving benefits through FY 2027-28).",
+      "Mandatory Aadhaar-based biometric authentication at a Common Service Centre (CSC) and three-tier approval (Stage 1: Gram Panchayat/ULB Head, Stage 2: District Implementation Committee, Stage 3: Screening Committee) are required before any benefits unlock.",
+      "Applying for the 1st loan tranche (up to Rs 1 lakh) before completing 5-7 days of Basic Training, or applying for the 2nd tranche (up to Rs 2 lakh) before 6 months from Tranche 1 disbursement, full Tranche 1 repayment, maintaining a Standard (non-NPA) account, and either adopting digital transactions or completing Advanced Training.",
+      "Missing Ration Card without supplying Aadhaar details of all family members (husband, wife, and unmarried children) for one-per-family verification.",
+      "Active/unrepaid PMEGP, MUDRA, or PM SVANidhi loan sanctioned within the last 5 years, or bank account not seeded with Aadhaar for APBS/DBT stipend and digital-incentive transfers (Helplines: 18002677777 / 17923)."
+    ],
+    "official_url": "https://pmvishwakarma.gov.in",
+    "last_verified": "2026-12-09"
+  },
+
+  {
+    "scheme_id": "central_pm_svanidhi",
+    "name": {
+      "en": "PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)",
+      "or": "ପିଏମ୍ ସ୍ୱନିଧି ଯୋଜନା",
+      "hi": "पीएम स्वनिधि योजना"
+    },
+    "level": "central",
+    "category": "business_artisan",
+    "benefit_summary": "Central Sector micro-credit scheme (lending period extended till March 31, 2030) providing collateral-free working capital term loans to street vendors in 3 progressive tranches: 1st tranche up to Rs 15,000 (12 months), 2nd tranche up to Rs 25,000 (18 months), and 3rd tranche up to Rs 50,000 (36 months) with zero collateral, zero processing fee, and zero prepayment penalty. Includes 7% per annum quarterly DBT interest subsidy on timely/early repayment, digital cashback up to Rs 1,600/year (up to Rs 1,200/year on retail digital transactions at Re 1/tx + up to Rs 400/year on wholesale digital purchases of Rs 2,000+ at Rs 20/tx), and a 5-year UPI-linked RuPay Credit Card (initial limit Rs 10,000 extendable to Rs 30,000) after repaying the 2nd tranche.",
+    "grievance_tags": [
+      "working capital loan for street vendor hawker footpath stall",
+      "vegetable fruit tea pakoda street food vendor loan",
+      "thelewala rehriwala small roadside business loan without collateral",
+      "barber cobbler pan shop laundry small vendor credit",
+      "UPI RuPay credit card and digital cashback for street vendors",
+      "peri urban and census town small vendor loan LoR BDO ULB",
+      "pm svanidhi 15000 25000 50000 loan eligibility"
+    ],
+    "eligibility": {
+      "state_required": null,
+      "min_age": 18,
+      "max_age": null,
+      "gender": "any",
+      "rural_urban": "both",
+      "max_annual_income_inr": null,
+      "allowed_occupations": [
+        "street_vendor"
+      ],
+      "required_all_flags": [
+        "has_ulb_vending_cert",
+        "has_aadhaar_dbt_bank"
+      ],
+      "required_any_flags": [],
+      "age_cutoff_rules": null
+    },
+    "exclusions": {
+      "applies_to_family": false,
+      "exclude_income_tax_payer": false,
+      "exclude_govt_employee": false,
+      "exclude_political_or_board_rep": false,
+      "exclude_non_commercial_four_wheeler": false,
+      "max_irrigated_land_acres": null,
+      "max_non_irrigated_land_acres": null,
+      "max_existing_monthly_govt_aid_inr": null,
+      "conflict_scheme_ids": [],
+      "eligibility_exceptions": [
+        "Covers street vendors/hawkers selling daily-use goods (vegetables, fruits, street food, tea, pakodas, bread, eggs, textiles, apparel, footwear, artisan products, books/stationery) or services (barbers, cobblers, pan shops, laundry) from temporary structures or moving place to place.",
+        "Under the restructured City-Region approach, coverage extends beyond statutory towns (ULBs) to census towns, peri-urban areas, and rural vendors vending within ULB limits (with an LoR issued by the ULB/TVC in statutory towns or approved by the BDO in census towns/peri-urban areas).",
+        "Vendors left out of the ULB survey can obtain a Letter of Recommendation (LoR) within 15 days using past vending loan records, street vendor association membership (NASVI, NHF, SEWA, etc.), vending proof documents, or a simple white-paper request for local ULB/SHG enquiry.",
+        "Under 'SVANidhi se Samriddhi', beneficiaries and their families are actively linked to 8 Central welfare schemes (PMJJBY, PMSBY, PMJDY, BOCW, PM-SYM, One Nation One Ration Card, JSY, and PMMVY).",
+        "Implemented jointly by MoHUA and DFS with SIDBI as implementation partner; loans are available via SCBs, RRBs, SFBs, Cooperative Banks, NBFCs, MFIs, and SHG Banks."
+      ],
+      "exclusion_checklist": [
+        "Applicant is below 18 years of age.",
+        "Applicant is not an active street vendor operating in a statutory town (ULB), census town, or peri-urban area of a participating State/UT.",
+        "Applicant has no Certificate of Vending (CoV), Vending Identity Card, Survey Reference Number (SRN), or portal-generated Letter of Recommendation (LoR) from the ULB/TVC or BDO.",
+        "Applicant has an existing Non-Performing Asset (NPA) or written-off loan account (disqualifies bank sanction; non-standard accounts also lose the 7% quarterly interest subsidy).",
+        "Note: Holding an active (unrepaid) PM SVANidhi loan blocks eligibility for PM Vishwakarma until the PM SVANidhi loan is fully repaid."
+      ]
+    },
+    "stackable_with": [
+      "odisha_subhadra_yojana",
+      "odisha_pmjay_gjay",
+      "central_pmmvy"
+    ],
+    "required_documents": [
+      {
+        "doc_code": "vending_cert",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      },
+      {
+        "doc_code": "aadhaar_card",
+        "mandatory": true,
+        "alternative_doc_codes": [
+          "pan_card",
+          "job_card"
+        ]
+      },
+      {
+        "doc_code": "dbt_bank_passbook",
+        "mandatory": true,
+        "alternative_doc_codes": []
+      }
+    ],
+    "common_rejection_traps": [
+      "Submitting a manually issued paper Letter of Recommendation (LoR) instead of an LoR applied for and generated directly on the PM SVANidhi Portal (pmsvanidhi.mohua.gov.in).",
+      "Missing a valid, unique UPI ID linked to the vendor's savings bank account (required for digital cashback incentives and 2nd/3rd tranche progression).",
+      "Applying for the 2nd tranche (Rs 25,000), UPI-linked RuPay Credit Card, or 3rd tranche (Rs 50,000) before fully repaying the previous tranche without NPA delays.",
+      "Letting the loan account slip out of Standard (non-NPA) status, which forfeits the 7% quarterly DBT interest subsidy.",
+      "Mobile number not linked for OTP authentication on pmsvanidhi.mohua.gov.in (Toll-Free Helpline: 1800-11-1979, Mon–Sat 9:30 AM–6:00 PM)."
+    ],
+    "official_url": "https://pmsvanidhi.mohua.gov.in",
+    "last_verified": "2026-12-09"
+  }
+]
