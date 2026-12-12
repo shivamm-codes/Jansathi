@@ -13,7 +13,7 @@ interface NavbarProps {
   citizenName?: string;
   activeView?: 'dashboard' | 'account';
   onOpenAccount?: () => void;
-  onNavigateDashboard?: () => void;
+  onNavigateDashboard?: (sectionId?: string) => void;
   onLogout?: () => void;
 }
 
@@ -36,6 +36,10 @@ export function Navbar({
         {/* Zone 1: Brand Emblem + Jansathi AI Wordmark */}
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateDashboard?.('top');
+          }}
           className="flex items-center gap-2.5 text-[#2E5A36] whitespace-nowrap shrink-0 min-h-[44px]"
         >
           <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#2E5A36]/25 bg-[#FAF6EE] flex items-center justify-center shrink-0">
@@ -63,21 +67,30 @@ export function Navbar({
         >
           <a
             href="#documents"
-            onClick={() => onOpenAccount?.()}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenAccount?.();
+            }}
             className="hover:text-[#2E5A36] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-2"
           >
             {copy.navDocuments}
           </a>
           <a
             href="#village-desk"
-            onClick={() => onNavigateDashboard?.()}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateDashboard?.('village-desk');
+            }}
             className="hover:text-[#2E5A36] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-2"
           >
             {copy.navFieldNotes}
           </a>
           <a
             href="#schemes"
-            onClick={() => onNavigateDashboard?.()}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateDashboard?.('schemes');
+            }}
             className="hover:text-[#2E5A36] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-2"
           >
             {copy.navSchemes}

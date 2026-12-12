@@ -1,6 +1,0 @@
-{
-  "name": "Jansathi AI",
-  "description": "Accessible rural citizen guide for understanding government schemes, organizing essential documents, and chatting with a friendly AI farmer helper.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

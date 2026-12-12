@@ -51,6 +51,7 @@ export interface UploadedDocFile {
   filename: string;
   size_bytes: number;
   uploaded_at: string;
+  localDataUrl?: string;
 }
 
 export async function fetchDocumentFiles(
@@ -67,6 +68,20 @@ export async function fetchDocumentFiles(
   }
 }
 
+function readFileAsDataUrl(file: File): Promise<string | undefined> {
+  return new Promise((resolve) => {
+    if (file.size > 3 * 1024 * 1024) {
+      resolve(URL.createObjectURL(file));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () =>
+      resolve(typeof reader.result === 'string' ? reader.result : undefined);
+    reader.onerror = () => resolve(URL.createObjectURL(file));
+    reader.readAsDataURL(file);
+  });
+}
+
 export async function uploadDocumentPdf(
   docId: DocumentId,
   file: File,
@@ -81,23 +96,38 @@ export async function uploadDocumentPdf(
       method: 'POST',
       body: formData,
     });
-    if (!res.ok) {
-      const err = (await res.json().catch(() => ({}))) as { detail?: string };
-      return { ok: false, error: err.detail || 'PDF upload failed.' };
+    if (res.ok) {
+      const data = (await res.json()) as UploadedDocFile & { ok: boolean };
+      return {
+        ok: true,
+        file: {
+          doc_id: data.doc_id,
+          filename: data.filename,
+          size_bytes: data.size_bytes,
+          uploaded_at: data.uploaded_at,
+        },
+      };
     }
-    const data = (await res.json()) as UploadedDocFile & { ok: boolean };
-    return {
-      ok: true,
-      file: {
-        doc_id: data.doc_id,
-        filename: data.filename,
-        size_bytes: data.size_bytes,
-        uploaded_at: data.uploaded_at,
-      },
-    };
+    // Only surface validation errors (400/413); fall back to browser local storage for 404/405/5xx
+    if (res.status === 400 || res.status === 413) {
+      const err = (await res.json().catch(() => ({}))) as { detail?: string };
+      return { ok: false, error: err.detail || 'Invalid PDF file.' };
+    }
   } catch {
-    return { ok: false, error: 'Backend unreachable. Could not save PDF to server.' };
+    // Backend offline: fall through to browser local memory fallback
   }
+
+  const localDataUrl = await readFileAsDataUrl(file);
+  return {
+    ok: true,
+    file: {
+      doc_id: docId,
+      filename: file.name,
+      size_bytes: file.size,
+      uploaded_at: new Date().toISOString(),
+      localDataUrl,
+    },
+  };
 }
 
 export function getDocumentDownloadUrl(docId: DocumentId, citizenId = 'default'): string {

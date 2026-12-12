@@ -388,6 +388,15 @@ export default function App() {
     }, 80);
   }, []);
 
+  const handleNavigateDashboard = useCallback((sectionId?: string) => {
+    setActiveView('dashboard');
+    if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+  }, []);
+
   const readyCount = DOCUMENTS_DATA.filter(
     (doc) => docStatuses[doc.id] === 'ready'
   ).length;
@@ -425,8 +434,8 @@ export default function App() {
         onOpenLanguageChart={() => setIsLanguageChartOpen(true)}
         citizenName={session.name}
         activeView={activeView}
-        onOpenAccount={() => setActiveView('account')}
-        onNavigateDashboard={() => setActiveView('dashboard')}
+        onOpenAccount={handleOpenDocuments}
+        onNavigateDashboard={handleNavigateDashboard}
         onLogout={handleLogout}
       />
 
@@ -493,10 +502,24 @@ export default function App() {
             >
               {copy.navDocuments}
             </a>
-            <a href="#village-desk" className="hover:underline underline-offset-4">
+            <a
+              href="#village-desk"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateDashboard('village-desk');
+              }}
+              className="hover:underline underline-offset-4"
+            >
               {copy.navFieldNotes}
             </a>
-            <a href="#schemes" className="hover:underline underline-offset-4">
+            <a
+              href="#schemes"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateDashboard('schemes');
+              }}
+              className="hover:underline underline-offset-4"
+            >
               {copy.navSchemes}
             </a>
           </div>

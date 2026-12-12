@@ -13,12 +13,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-AIML_DIR = ROOT_DIR / "AI-ML"
-if str(AIML_DIR) not in sys.path:
-    sys.path.insert(0, str(AIML_DIR))
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
-load_dotenv(AIML_DIR / ".env", override=False)
+load_dotenv(BASE_DIR / ".env", override=False)
 
 from models import CitizenProfile, EligibilityStatus, Scheme, SearchResponse  # noqa: E402
 from search_engine import JanSathiSearchEngine  # noqa: E402
@@ -184,8 +183,8 @@ app.add_middleware(
 )
 
 engine = JanSathiSearchEngine(
-    schemes_path=str(AIML_DIR / "schemes.json"),
-    schema_path=str(AIML_DIR / "scheme.schema.json"),
+    schemes_path=str(BASE_DIR / "schemes.json"),
+    schema_path=str(BASE_DIR / "scheme.schema.json"),
 )
 
 

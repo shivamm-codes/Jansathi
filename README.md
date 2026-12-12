@@ -59,22 +59,18 @@ Millions of eligible rural citizens miss out on government welfare schemes—or 
 
 ```text
 Jansathi AI/
-├── Frontend/          # React + TypeScript + Vite citizen web app & production dist/
-│   ├── src/
-│   │   ├── components/  # LandingPage, AccountPage, DocumentVault, SchemeFinder, SchemeDocsModal, FarmerChatWidget
-│   │   ├── services/    # api.ts (FastAPI client + offline fallback), firebase.ts (Firebase Auth & Analytics)
-│   │   └── data/        # Multilingual UI copy & 22 Indian language definitions
-│   └── public/          # favicon.ico & static assets
-├── Backend/           # FastAPI + SQLite unified backend
-│   ├── main.py          # /api/auth/*, /api/profile, /api/documents/* (PDF upload/download), /api/search, /api/chat
-│   └── database.py      # SQLite persistence & document-code mapping
-├── AI-ML/             # Hybrid AI Scheme Search & Eligibility Engine
-│   ├── search_engine.py
-│   ├── eligibility_engine.py
-│   ├── query_parser.py
-│   ├── prune_client.py
-│   ├── schemes.json & scheme.schema.json
-│   └── test_jansathi_search.py
+├── index.html, vite.config.ts, package.json  # React 19 + TypeScript + Vite + Tailwind app
+├── src/
+│   ├── components/    # LandingPage, AccountPage, DocumentVault, SchemeFinder, SchemeDocsModal, FarmerChatWidget
+│   ├── services/      # api.ts (FastAPI client + offline fallback), firebase.ts (Firebase Auth & Analytics)
+│   └── data/          # Multilingual UI copy & 22 Indian language definitions
+├── public/            # favicon.ico & static assets
+├── main.py            # FastAPI unified backend (/api/auth/*, /api/profile, /api/documents/*, /api/search, /api/chat)
+├── database.py        # SQLite persistence & document-code mapping
+├── search_engine.py   # Hybrid semantic + BM25 + intent-aware search engine
+├── eligibility_engine.py  # Deterministic tri-state eligibility & carve-out engine
+├── query_parser.py & prune_client.py  # Multilingual query parsing & Prune/Gemini summaries
+├── schemes.json & scheme.schema.json  # 10 verified Odisha & Central schemes
 ├── vercel.json        # Vercel build & SPA rewrite configuration
 └── firebase.json      # Firebase Hosting configuration
 ```
@@ -85,14 +81,12 @@ Jansathi AI/
 
 1. **Start the Backend (FastAPI + AI-ML)**:
    ```bash
-   cd Backend
    pip install -r requirements.txt
    python -m uvicorn main:app --reload --port 8000
    ```
 
 2. **Start the Frontend (Vite)**:
    ```bash
-   cd Frontend
    npm install --legacy-peer-deps
    npm run dev
    ```

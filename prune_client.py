@@ -6,7 +6,10 @@ import os
 from typing import Any, Dict, Optional
 
 from dotenv import load_dotenv
-from prune import Gemini
+try:
+    from prune import Gemini
+except ImportError:
+    Gemini = None  # type: ignore[assignment,misc]
 
 load_dotenv(override=True)
 
@@ -35,6 +38,8 @@ _CLIENT: Optional[Gemini] = None
 
 def get_prune_client() -> Optional[Gemini]:
     global _CLIENT
+    if Gemini is None:
+        return None
     if _CLIENT is not None:
         return _CLIENT
     prune_key = (os.getenv("PRUNE_API_KEY") or "").strip()

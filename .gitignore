@@ -1,11 +1,12 @@
 node_modules/
-Frontend/dist/
+dist/
+.firebase/
 .venv/
 venv/
 __pycache__/
 *.pyc
 *.db
-Backend/uploads/
+uploads/
 .env
 .env.local
 .DS_Store

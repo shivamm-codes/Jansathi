@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-
+from prune_client import generate_text_via_prune, SUMMARY_MODEL
 import numpy as np
 
 from eligibility_engine import EligibilityEngine
@@ -147,6 +147,162 @@ def _compute_intent_boost(
         boost += 0.25
 
     return boost
+
+
+def _detect_query_intent(query: str) -> str:
+    """Classify what kind of answer the citizen actually wants."""
+    ql = query.lower()
+
+    if any(k in ql for k in (
+        "document", "documents", "docs", "paper", "papers", "certificate", "proof",
+        "what do i need to submit", "required id",
+        "दस्तावेज", "कागज", "प्रमाण पत्र", "କାଗଜପତ୍ର", "ଦସ୍ତାବିଜ", "ପ୍ରମାଣପତ୍ର",
+    )):
+        return "documents"
+
+    if any(k in ql for k in (
+        "compare", "difference between", " vs ", "versus", "stack", "combine",
+        "together with", "both schemes", "अंतर", "तुलना", "ପାର୍ଥକ୍ୟ",
+    )):
+        return "comparison"
+
+    if any(k in ql for k in (
+        "reject", "rejection", "mistake", "trap", "why rejected", "ekyc", "e-kyc",
+        "अस्वीकार", "गलती", "ପ୍ରତ୍ୟାଖ୍ୟାନ", "ଭୁଲ",
+    )):
+        return "rejection_traps"
+
+    if any(k in ql for k in (
+        "how much", "amount", "money", "rupees", "installment", "instalment",
+        "benefit", "how many installments", "kitna paisa",
+        "कितना पैसा", "कितने रुपये", "राशि", "କେତେ ଟଙ୍କା", "ସହାୟତା ରାଶି",
+    )):
+        return "benefit_amount"
+
+    if any(k in ql for k in (
+        "how to apply", "how do i apply", "where to apply", "apply online",
+        "application process", "portal", "website", "registration", "register",
+        "आवेदन कैसे", "अप्लाई कैसे", "ଆବେଦନ", "ପଞ୍ଜୀକରଣ",
+    )):
+        return "how_to_apply"
+
+    if any(k in ql for k in (
+        "am i eligible", "eligible", "can i get", "can i apply", "who can apply",
+        "age limit", "income limit", "criteria", "qualification", "exception", "carve-out",
+        "पात्र", "पात्रता", "योग्य", "ଯୋଗ୍ୟ", "ଯୋଗ୍ୟତା",
+    )):
+        return "eligibility"
+
+    return "discovery"
+
+
+def _detect_named_schemes(query: str, schemes_by_id: Dict[str, Any]) -> List[str]:
+    """Detect if the user explicitly named one or more schemes (English/Hindi/Odia)."""
+    ql = query.lower()
+    alias_hints = {
+        "subhadra": ("subhadra", "सुभद्रा", "ସୁଭଦ୍ରା"),
+        "cm_kisan": ("cm-kisan", "cm kisan", "सीएम-किसान", "सीएम किसान", "ସିଏମ-କିଷାନ", "ସିଏମ କିଷାନ"),
+        "pm_kisan": ("pm-kisan", "pm kisan", "पीएम-किसान", "पीएम किसान", "ପିଏମ-କିଷାନ"),
+        "krishi_vidya": ("krishi vidya", "vidya nidhi", "kvn", "कृषि विद्या", "କୃଷି ବିଦ୍ୟା"),
+        "antyodaya": ("antyodaya", "gruha jojana", "gruha yojana", "agj", "अंत्योदय", "ଅନ୍ତ୍ୟୋଦୟ"),
+        "madhu_babu": ("madhu babu", "madhubabu", "mbpy", "मधु बाबू", "ମଧୁବାବୁ", "ମଧୁ ବାବୁ"),
+        "pmmvy": ("pmmvy", "matru vandana", "मातृ वंदना", "ମାତୃ ବନ୍ଦନା"),
+        "svanidhi": ("svanidhi", "swanidhi", "स्वनिधि", "ସ୍ୱନିଧି"),
+        "vishwakarma": ("vishwakarma", "विश्वकर्मा", "ବିଶ୍ୱକର୍ମା"),
+        "ayushman": ("ayushman", "pmjay", "pm-jay", "gjay", "gopabandhu", "आयुष्मान", "ଆୟୁଷ୍ମାନ", "ଗୋପବନ୍ଧୁ"),
+    }
+
+    matched: List[str] = []
+    for sid, scheme in schemes_by_id.items():
+        sid_l = sid.lower()
+        names = scheme.name.model_dump(by_alias=True)
+        if any(str(v).lower() in ql for v in names.values() if v):
+            matched.append(sid)
+            continue
+        for key_part, aliases in alias_hints.items():
+            if key_part in sid_l and any(a in ql for a in aliases):
+                matched.append(sid)
+                break
+    return matched
+
+
+_DOMAIN_HINTS = (
+    # English
+    "scheme", "yojana", "jojana", "welfare", "government", "govt", "subsidy",
+    "pension", "scholarship", "loan", "credit", "grant", "benefit", "aid",
+    "stipend", "allowance", "insurance", "hospital", "treatment", "health",
+    "house", "housing", "pucca", "kutcha", "ration", "farmer", "farming",
+    "agriculture", "crop", "land", "student", "college", "fee", "tuition",
+    "woman", "women", "pregnant", "maternity", "widow", "senior", "elderly",
+    "disabled", "divyang", "vendor", "hawker", "artisan", "carpenter", "tailor",
+    "odisha", "bpl", "aadhaar", "aadhar", "ekyc", "dbt", "income", "poverty",
+    # Hindi
+    "योजना", "सरकारी", "पेंशन", "छात्रवृत्ति", "स्कॉलरशिप", "लोन", "ऋण",
+    "सहायता", "लाभ", "बीमा", "अस्पताल", "इलाज", "घर", "आवास", "राशन",
+    "किसान", "खेती", "छात्र", "फीस", "महिला", "गर्भवती", "विधवा", "बुजुर्ग",
+    "दिव्यांग", "ठेला", "कारीगर", "ओडिशा", "आधार", "आय",
+    # Odia
+    "ଯୋଜନା", "ସରକାରୀ", "ଭତ୍ତା", "ବୃତ୍ତି", "ଋଣ", "ସହାୟତା", "ଲାଭ", "ବୀମା",
+    "ଡାକ୍ତରଖାନା", "ଚିକିତ୍ସା", "ଘର", "ଆବାସ", "ରାସନ", "ଚାଷୀ", "କୃଷି", "ଛାତ୍ର",
+    "ଫିସ୍", "ମହିଳା", "ଗର୍ଭବତୀ", "ବିଧବା", "ବୃଦ୍ଧ", "ଦିବ୍ୟାଙ୍ଗ", "ଓଡ଼ିଶା", "ଆଧାର",
+)
+
+
+def _is_out_of_domain(
+    query: str,
+    profile: CitizenProfile,
+    query_intent: str,
+    named_schemes: List[str],
+    top_results: List[SchemeSearchResult],
+) -> bool:
+    """Return True if the query has no meaningful welfare-scheme signal."""
+    if named_schemes or query_intent != "discovery":
+        return False
+
+    has_profile_signal = any([
+        bool(profile.occupation),
+        bool(profile.gender),
+        profile.age is not None,
+        profile.annual_income_inr is not None,
+        bool(profile.rural_urban),
+        any(profile.flags.values()) if isinstance(profile.flags, dict) else bool(profile.flags),
+        any(profile.carve_outs.values()) if isinstance(profile.carve_outs, dict) else bool(profile.carve_outs),
+        bool(profile.mbpy_categories),
+        bool(profile.available_docs),
+    ])
+    if has_profile_signal:
+        return False
+
+    ql = query.lower()
+    if any(hint in ql for hint in _DOMAIN_HINTS):
+        return False
+
+    if top_results and top_results[0].lexical_score >= 0.35:
+        return False
+
+    return True
+
+def _out_of_domain_message(lang: Optional[str]) -> str:
+    if lang == "hi":
+        return (
+            "मैं जनसाथी हूँ — मैं केवल ओडिशा और केंद्र सरकार की कल्याणकारी योजनाओं, "
+            "पात्रता, आवश्यक दस्तावेजों और आवेदन प्रक्रिया से जुड़े सवालों में मदद कर सकता हूँ।\n\n"
+            "कृपया किसी योजना या अपनी स्थिति से जुड़ा सवाल पूछें (जैसे: किसान सहायता, "
+            "छात्रवृत्ति, महिला सहायता, आवास, स्वास्थ्य बीमा, या पेंशन)।"
+        )
+    if lang == "or":
+        return (
+            "ମୁଁ ଜନସାଥୀ — ମୁଁ କେବଳ ଓଡ଼ିଶା ଏବଂ କେନ୍ଦ୍ର ସରକାରଙ୍କ କଲ୍ୟାଣକାରୀ ଯୋଜନା, "
+            "ଯୋଗ୍ୟତା, ଆବଶ୍ୟକୀୟ କାଗଜପତ୍ର ଏବଂ ଆବେଦନ ପ୍ରକ୍ରିୟା ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି।\n\n"
+            "ଦୟାକରି କୌଣସି ସରକାରୀ ଯୋଜନା କିମ୍ବା ଆପଣଙ୍କ ଆବଶ୍ୟକତା ବିଷୟରେ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ "
+            "(ଯେପରିକି: ଚାଷୀ ସହାୟତା, ବୃତ୍ତି, ମହିଳା ସହାୟତା, ପକ୍କା ଘର, ସ୍ୱାସ୍ଥ୍ୟ ବୀମା, କିମ୍ବା ଭତ୍ତା)।"
+        )
+    return (
+        "I'm JanSathi — I can only help with Odisha and Central Government welfare schemes, "
+        "eligibility checks, required documents, and application steps.\n\n"
+        "Please ask a relevant question (for example: farmer aid, college scholarships, "
+        "women's financial support, housing, health insurance, street vendor loans, or pensions)."
+    )
 
 class JanSathiSearchEngine:
     """
@@ -336,6 +492,9 @@ class JanSathiSearchEngine:
         eligible_bucket: List[SchemeSearchResult] = []
         excluded_bucket: List[SchemeSearchResult] = []
 
+        query_intent = _detect_query_intent(query)
+        named_schemes = _detect_named_schemes(query, self.schemes_by_id)
+        
         for idx, scheme in enumerate(self.schemes):
             sem = sem_scores[idx]
             lex = lex_scores[idx]
@@ -354,6 +513,8 @@ class JanSathiSearchEngine:
                 if sid in self.schemes_by_id
             ]
             boost = _compute_intent_boost(scheme.scheme_id, final_profile, eval_res)
+            if scheme.scheme_id in named_schemes and query_intent != "discovery":
+              boost += 0.60
             fused = round(min(1.0, fused + boost), 4)
             item = SchemeSearchResult(
                 scheme_id=scheme.scheme_id,
@@ -398,17 +559,39 @@ class JanSathiSearchEngine:
         ai_summary = None
         prune_receipt = None
         prune_raw_metadata = None
+        if _is_out_of_domain(query, final_profile, query_intent, named_schemes, filtered_results):
+            filtered_results = []
+            excluded_bucket = []  # use your file's exact excluded list name
+            ai_summary = _out_of_domain_message(final_profile.preferred_language)
+            generate_ai_summary = False
         if generate_ai_summary and filtered_results:
             import prune_client
-
+        
             prune_client.LAST_PRUNE_METADATA = None  # avoid reusing a stale receipt on fallback
             top_score = filtered_results[0].relevance_score
             summary_candidates = [
                 r for r in filtered_results[:3]
                 if r.relevance_score >= max(0.25, top_score * 0.65)
             ] or filtered_results[:1]
-            ai_summary = self._generate_grounded_summary(query, final_profile, summary_candidates)
+            if named_schemes and query_intent != "discovery":
+                all_evaluated = filtered_results + excluded_out
+                focused = [r for r in all_evaluated if r.scheme_id in named_schemes]
+                if focused:
+                    summary_candidates = focused
+                    # For pure fact lookups, also keep UI cards focused on the asked scheme(s)
+                    if query_intent in {"documents", "benefit_amount", "how_to_apply", "rejection_traps"}:
+                        filtered_results = [r for r in filtered_results if r.scheme_id in named_schemes] or filtered_results[:1]
 
+            ai_summary = self._generate_grounded_summary(
+                query=query,
+                profile=final_profile,
+                top_results=summary_candidates,
+                query_intent=query_intent,
+            )
+            if ai_summary and "[OFF_TOPIC]" in ai_summary:
+                ai_summary = ai_summary.replace("[OFF_TOPIC]", "").strip()
+                filtered_results = []
+                excluded_bucket = []
             meta = prune_client.LAST_PRUNE_METADATA
             if meta:
                 prune_raw_metadata = meta
@@ -463,35 +646,83 @@ class JanSathiSearchEngine:
         query: str,
         profile: CitizenProfile,
         top_results: List[SchemeSearchResult],
+        query_intent: str = "discovery",
         model_name: Optional[str] = None,
-    ) -> Optional[str]:
-        from prune_client import SUMMARY_MODEL, generate_text_via_prune
+    ) -> str:
+        lang_map = {"en": "English", "hi": "Hindi", "or": "Odia"}
+        target_lang = lang_map.get(profile.preferred_language or "en", "English")
 
-        lang_map = {"en": "English", "or": "Odia", "hi": "Hindi"}
-        target_lang = lang_map.get(profile.preferred_language, "English")
-
-        grounded_payload = [
-            {
-                "name": r.name.en,
-                "status": r.eligibility.status.value,
+        # Send full verified scheme records so ANY specific question can be answered accurately
+        grounded_payload = []
+        for r in top_results:
+            raw_scheme = self.schemes_by_id.get(r.scheme_id)
+            raw_dump = raw_scheme.model_dump(mode="json", by_alias=True) if raw_scheme else {}
+            grounded_payload.append({
+                "scheme_id": r.scheme_id,
+                "name": r.name.model_dump(mode="json", by_alias=True),
+                "eligibility_evaluation": r.eligibility.model_dump(mode="json"),
                 "benefit_summary": r.benefit_summary,
-                "applied_exceptions": r.eligibility.applied_exceptions,
-                "verification_checklist": r.eligibility.verification_checklist,
-                "action_items": r.eligibility.action_items,
-                "common_rejection_traps": r.common_rejection_traps[:2],
                 "official_url": r.official_url,
-            }
-            for r in top_results
-        ]
+                "common_rejection_traps": r.common_rejection_traps,
+                "stackable_recommendations": [s.model_dump(mode="json") for s in r.stackable_recommendations],
+                "verified_scheme_details": raw_dump,
+            })
+
+        intent_instructions = {
+            "documents": (
+                "The user is asking specifically about REQUIRED DOCUMENTS. "
+                "Give a short, direct bullet list of the exact required documents (and any missing documents) "
+                "for the requested scheme. Mention at most 1–2 document/e-KYC rejection traps if relevant, "
+                "and include the official URL. Do NOT dump benefit summaries, unrelated schemes, or long essays."
+            ),
+            "benefit_amount": (
+                "The user is asking specifically about BENEFIT AMOUNT / INSTALMENTS. "
+                "Answer in 2–4 concise lines stating the exact rupee amount, instalment breakdown, "
+                "payment mode (e.g., DBT), and official URL. Do NOT write unrelated sections."
+            ),
+            "how_to_apply": (
+                "The user is asking HOW TO APPLY. "
+                "Give concise, step-by-step application guidance grounded strictly in the JSON "
+                "(including whether self-application is NOT allowed, such as survey/BDO identification), "
+                "plus the official URL."
+            ),
+            "eligibility": (
+                "The user is asking about ELIGIBILITY or a specific rule/exception. "
+                "Directly state whether they appear eligible, conditionally eligible via a carve-out, "
+                "or ineligible (citing exact hard_fail_reasons or applied_exceptions), followed by "
+                "only the key criteria still needing verification."
+            ),
+            "rejection_traps": (
+                "The user is asking about REJECTION REASONS or mistakes to avoid. "
+                "List the verified common rejection traps clearly as bullet points."
+            ),
+            "comparison": (
+                "The user is asking to COMPARE or STACK schemes. "
+                "Briefly compare eligibility, benefits, and whether the schemes can be combined based strictly on the JSON."
+            ),
+            "discovery": (
+                "The user wants to discover matching welfare schemes for their situation. "
+                "Present the top matching schemes clearly with benefit summary, key verification steps, "
+                "top rejection traps, and official URLs. Only mention carve-out exceptions if applied_exceptions is non-empty."
+            ),
+        }
+
+        task_rule = intent_instructions.get(query_intent, intent_instructions["discovery"])
 
         prompt = (
-            f"You are JanSathi, a citizen welfare assistant. Answer in clear, simple {target_lang}. "
-            f"Use ONLY the verified JSON data below—never invent amounts, deadlines, or rules. "
-            f"Never mention raw JSON field names or brackets (like applied_exceptions or []). "
-            f"Only include a Carve-Out Exceptions section if applied_exceptions is non-empty. "
-            f"Highlight top matching schemes, key verification steps, and top rejection traps.\n\n"
-            f"Citizen Query: {query}\n"
-            f"Verified Results JSON:\n{json.dumps(grounded_payload, ensure_ascii=False, indent=2)}"
+            f"You are JanSathi, a citizen welfare assistant. Respond in clear, natural {target_lang}.\n"
+            f"STRICT RULES:\n"
+            f"- If <user_query> is off-topic, fictional, a joke request, or not a genuine question about government welfare schemes, "
+            f"start your response with the exact tag [OFF_TOPIC] followed by 1–2 polite sentences stating that JanSathi only assists "
+            f"with verified Odisha and Central welfare schemes and inviting a relevant question. Do NOT list schemes.\n"
+            f"- Answer ONLY using <verified_data>. Never invent amounts, deadlines, documents, or rules.\n"
+            f"- If a detail is not present in <verified_data>, say so plainly in one sentence.\n"
+            f"- Never print raw JSON keys, field names, or brackets (like applied_exceptions or []).\n"
+            f"- Match the length and structure strictly to what the user asked—no greeting filler or unrelated schemes.\n\n"
+            f"TASK INSTRUCTION:\n{task_rule}\n\n"
+            f"<verified_data>\n{json.dumps(grounded_payload, ensure_ascii=False, indent=2, default=str)}\n</verified_data>\n\n"
+            f"<user_query>\n{query}\n</user_query>\n\n"
+            f"Answer the user's exact query now in {target_lang}:"
         )
 
         try:

@@ -313,7 +313,11 @@ export function DocumentVault({
                             </span>
                           </div>
                           <a
-                            href={getDocumentDownloadUrl(doc.id, citizenId)}
+                            href={
+                              savedFile.localDataUrl ||
+                              getDocumentDownloadUrl(doc.id, citizenId)
+                            }
+                            download={savedFile.localDataUrl ? savedFile.filename : undefined}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 font-bold text-[#2E5A36] hover:underline shrink-0"

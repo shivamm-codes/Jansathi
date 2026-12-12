@@ -1,8 +1,0 @@
-Prune bhi use karliya hai isme video mai mention kar dena
-Install dependencies:
-python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-pip install fastapi uvicorn pydantic numpy sentence-transformers prune-sdk python-dotenv
- Start server:
-uvicorn api:app --reload --port 8000
-if u want to test karne ke liye ya toh ye url: http://127.0.0.1:8000/docs use karle warna terminal mai test karne ke liye if u want ai se pooch liyo seperate file banani hogi same folder mai
