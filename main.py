@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import os
 import re
 import secrets
 import sys
@@ -169,7 +169,11 @@ def _format_chat_bullets(search_res: SearchResponse, lang: str) -> List[str]:
 
 database.init_db()
 
-UPLOADS_DIR = Path(__file__).resolve().parent / "uploads"
+UPLOADS_DIR = (
+    Path("/tmp/uploads")
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parent / "uploads"
+)
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 MAX_PDF_BYTES = 10 * 1024 * 1024  # 10 MB
 
