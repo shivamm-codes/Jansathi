@@ -8,7 +8,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
-DEFAULT_DB_PATH = Path(__file__).resolve().parent / "jansathi.db"
+DEFAULT_DB_PATH = (
+    Path("/tmp/jansathi.db")
+    if os.environ.get("VERCEL")
+    else Path(__file__).resolve().parent / "jansathi.db"
+)
 
 DEFAULT_DOC_STATUSES: Dict[str, str] = {
     "aadhaar": "pending",

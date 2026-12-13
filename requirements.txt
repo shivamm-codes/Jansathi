@@ -4,5 +4,4 @@ pydantic>=2.7.0
 numpy>=1.26.0
 python-dotenv>=1.0.0
 python-multipart>=0.0.9
-sentence-transformers>=3.0.0
 prune-sdk>=0.1.0
